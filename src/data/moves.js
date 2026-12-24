@@ -59,7 +59,35 @@ export const MOVES=Object.fromEntries([
  M('sunpeck','Sunpeck','dawn','might',58,96,2,'strike','A bright, precise jab.',{crit:.15}),
  M('chorus','Morning Chorus','dawn','aid',0,100,1,'aura','Raises Spirit and Speed.',{self:{spi:1,spd:1}}),
  M('firstlight','First Light','dawn','spirit',100,90,4,'beamstorm','The very first morning, briefly returned.'),
+ // volleys, showpieces and five-Glow finishers
+ M('sparkler','Sparkler Volley','ember','spirit',21,96,2,'barrage','A fizzing handful, two to four hits.',{hits:[2,4]}),
+ M('emberwheel','Ember Wheel','ember','might',78,95,3,'tornado','A spinning column of fire. May scorch.',{status:{id:'scorch',ch:.3}}),
+ M('sunforge','Sunforge','ember','spirit',120,88,5,'meteor','Hammers a small sun flat.',{status:{id:'scorch',ch:.4}}),
+ M('bubblebarrage','Bubble Barrage','tide','spirit',21,96,2,'barrage','Hard little bubbles, two to four hits.',{hits:[2,4]}),
+ M('whirlspout','Whirlspout','tide','spirit',78,95,3,'tornado','Spins the foe dizzy, lowering Speed.',{foe:{spd:-1},foeCh:.6}),
+ M('abysscall','Abyss Call','tide','spirit',118,88,5,'blackhole','Something very deep answers.'),
+ M('seedstorm','Seed Storm','bloom','might',21,96,2,'barrage','Two to four stinging seeds.',{hits:[2,4]}),
+ M('brambleburst','Bramble Burst','bloom','might',78,95,3,'spikes','Thorns leap from the soil. May snare.',{status:{id:'snare',ch:.3}}),
+ M('heartwood','Heartwood','bloom','spirit',112,90,5,'pillar','A whole tree’s life at once. Heals the user a little.',{drain:.25}),
+ M('arcdash','Arc Dash','storm','might',72,98,3,'dash','Three strikes in one blink. Goes first.',{first:1}),
+ M('stormcage','Storm Cage','storm','spirit',78,95,3,'cage','Bars of lightning. May jolt.',{status:{id:'jolt',ch:.4}}),
+ M('skysplitter','Skysplitter','storm','spirit',120,86,5,'zapstorm','The sky comes apart at the seam.',{status:{id:'jolt',ch:.3}}),
+ M('pebblespray','Pebble Spray','stone','might',21,96,2,'barrage','Two to four sharp stones.',{hits:[2,4]}),
+ M('fangrock','Standing Fangs','stone','might',80,94,3,'spikes','A jaw of rock snaps shut.',{crit:.15}),
+ M('landslide','Long Landslide','stone','might',120,86,5,'meteor','Most of a hill, delivered by air.'),
+ M('sleetspin','Sleetspin','frost','might',78,95,3,'tornado','A whirl of ice. May chill.',{status:{id:'chill',ch:.35}}),
+ M('frostbloom','Frostbloom','frost','spirit',78,95,3,'spikes','Ice flowers open all at once.',{status:{id:'chill',ch:.3}}),
+ M('stillwinter','Still Winter','frost','spirit',118,88,5,'pillar','A silence you can see.',{status:{id:'chill',ch:.6}}),
+ M('duskneedles','Dusk Needles','shade','spirit',21,96,2,'barrage','Two to four slivers of dark.',{hits:[2,4]}),
+ M('gravewell','Gravewell','shade','spirit',78,95,3,'blackhole','Pulls the foe inward. May cause dread.',{status:{id:'dread',ch:.35}}),
+ M('longnight','The Long Night','shade','spirit',120,88,5,'blackhole','No stars. No edges.',{status:{id:'dread',ch:.6}}),
+ M('nineray','Nine Rays','dawn','spirit',21,96,2,'barrage','Two to four darts of light.',{hits:[2,4]}),
+ M('sunlance','Sunlance','dawn','might',78,96,3,'dash','A charge along a sunbeam.',{crit:.15}),
+ M('daybreak','Daybreak','dawn','spirit',120,88,5,'pillar','Morning, all of it, right here.'),
 ]);
+// every glim picks these up from its own types as it grows
+export const TYPE_MOVES={ember:['sparkler','emberwheel','sunforge'],tide:['bubblebarrage','whirlspout','abysscall'],bloom:['seedstorm','brambleburst','heartwood'],storm:['quickspark','stormcage','skysplitter'],stone:['pebblespray','fangrock','landslide'],frost:['icicle','frostbloom','stillwinter'],shade:['duskneedles','gravewell','longnight'],dawn:['nineray','sunlance','daybreak']};
+export const EXTRA={storm:'arcdash',frost:'sleetspin'};
 export const STATUS={
   scorch:{name:'Scorched',color:'#ff6b3d',line:'is scorched!'},
   snare:{name:'Snared',color:'#5fbf4a',line:'is snared by roots!'},

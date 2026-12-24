@@ -6,8 +6,8 @@ import {effectiveness} from '../data/types.js';
 import {stat,displayName,clamp,MAX_GLOW,irnd} from '../core/glim.js';
 
 export class Battle{
-  constructor({party,foes,wild=false,foeName='',ambush=false,smart=.5,balms=0,night=false,rng=Math.random}){
-    Object.assign(this,{wild,foeName,smart,balms,night,rng}); this.turn=0; this.over=null; this.escapes=0; this.down=new Set();
+  constructor({party,foes,wild=false,foeName='',ambush=false,smart=.5,balms=0,night=false,ease=null,rng=Math.random}){
+    Object.assign(this,{ease,wild,foeName,smart,balms,night,rng}); this.turn=0; this.over=null; this.escapes=0; this.down=new Set();
     this.sides=[{team:party,i:party.findIndex(g=>g.hp>0),used:new Set()},{team:foes,i:0,used:new Set()}];
     this.ambush=ambush;
     for(const s of [0,1]) this.enter(s,[]);
@@ -88,7 +88,7 @@ export class Battle{
     if(m.pow){
       const hits=m.hits?irnd(...m.hits):1, eff=effectiveness(m.type,SPECIES[this.glim(o).id].types); let total=0,n=0;
       for(let i=0;i<hits&&this.glim(o).hp>0;i++){ const crit=this.chance(.06+(m.crit||0)+(this.trait(s)==='keen'?.08:0));
-        let d=this.estimate(s,x.id); if(m.hits) d/=(m.hits[0]+m.hits[1])/2; d=Math.max(1,Math.round(d*(crit?1.5:1)*(.9+this.rng()*.2)));
+        let d=this.estimate(s,x.id); if(m.hits) d/=(m.hits[0]+m.hits[1])/2; if(this.ease)d*=s?this.ease.foe:this.ease.me; d=Math.max(1,Math.round(d*(crit?1.5:1)*(.9+this.rng()*.2)));
         const tg=this.glim(o); d=Math.min(d,tg.hp); tg.hp-=d; total+=d;n++; ev.push({t:'hit',s:o,d,crit,eff,hp:tg.hp,m,braced:this.act(o).brace,multi:hits>1}); }
       if(m.hits) ev.push({t:'say',m:`Struck ${n} time${n>1?'s':''}!`});
       if(eff>1.1&&this.act(o).glow>0&&this.glim(o).hp>0){this.act(o).glow--;ev.push({t:'dazzle',s:o,v:this.act(o).glow});}
@@ -112,6 +112,7 @@ export class Battle{
   afflict(s,id,ev,loud){ const g=this.glim(s);
     if(g.status){ if(loud) ev.push({t:'say',m:'It has no further effect.'}); return; }
     if(this.trait(s)==='clearhead'&&this.chance(.5)){ev.push({t:'say',m:`${displayName(g)} keeps a clear head!`});return;}
+    if(id==='drowse'){if(this.act(s).slept){if(loud)ev.push({t:'say',m:`${displayName(g)} is wide awake now!`});return;}this.act(s).slept=true;} // no sleep chains
     g.status=id; this.act(s).statT=id==='drowse'?irnd(1,2):4; ev.push({t:'status',s,id}); }
   endTurn(s,ev){ const g=this.glim(s),f=this.act(s); if(g.hp<=0) return;
     const chip=(n,why)=>{const d=Math.min(g.hp,Math.max(1,Math.round(stat(g,'hp')/n)));g.hp-=d;ev.push({t:'chip',s,d,hp:g.hp,why,status:g.status});};

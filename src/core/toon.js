@@ -17,14 +17,13 @@ export const P={
   gem:()=>prim('gem',()=>new THREE.OctahedronGeometry(1,0)), rock:()=>prim('rock',()=>new THREE.DodecahedronGeometry(1,0)),
   cyl:(t=1,b=1,n=14)=>prim(`c${t}|${b}|${n}`,()=>new THREE.CylinderGeometry(t,b,1,n)), cone:(n=14)=>prim('k'+n,()=>new THREE.ConeGeometry(1,1,n)),
   cap:(l=1)=>prim('cap'+l,()=>new THREE.CapsuleGeometry(1,l,6,14)), box:()=>prim('box',()=>new THREE.BoxGeometry(1,1,1)),
-  tor:(r=.25,a=6.2832)=>prim(`t${r}|${a}`,()=>new THREE.TorusGeometry(1,r,8,22,a)), half:()=>prim('half',()=>new THREE.SphereGeometry(1,20,10,0,6.2832,0,1.5708)),
+  tor:(r=.25,a=6.2832)=>prim(`t${r}|${a}`,()=>new THREE.TorusGeometry(1,r,8,22,a)), drop:()=>prim('drop',()=>new THREE.LatheGeometry([[0,-.5],[.45,-.46],[.82,-.33],[.96,-.14],[.88,.06],[.62,.25],[.3,.41],[0,.5]].map(p=>new THREE.Vector2(...p)),12)),half:()=>prim('half',()=>new THREE.SphereGeometry(1,20,10,0,6.2832,0,1.5708)),
 };
 export class Sculpt{
   constructor(){this.a=[];this.g=[];}
   add(geo,color,p=[0,0,0],s=1,r=[0,0,0],o={}){
-    let g=geo.index?geo.toNonIndexed():geo.clone(); for(const k of Object.keys(g.attributes)) if(k!=='position'&&k!=='normal') g.deleteAttribute(k);
+    let g=geo.clone();if(o.fn){const a=g.attributes.position,v=new V3();for(let i=0;i<a.count;i++){v.fromBufferAttribute(a,i);o.fn(v);a.setXYZ(i,v.x,v.y,v.z);}g.computeVertexNormals();}if(g.index)g=g.toNonIndexed(); for(const k of Object.keys(g.attributes)) if(k!=='position'&&k!=='normal') g.deleteAttribute(k);
     const sc=Array.isArray(s)?new V3(...s):new V3(s,s,s);
-    if(o.bend||o.fn){const a=g.attributes.position;for(let i=0;i<a.count;i++){const v=new V3().fromBufferAttribute(a,i);o.fn(v);a.setXYZ(i,v.x,v.y,v.z);} g.computeVertexNormals();}
     g.applyMatrix4(M4.compose(new V3(...p),Q.setFromEuler(E.set(...r)),sc));
     const n=g.attributes.position.count,c=new Float32Array(n*3),c1=col(color),c2=o.to?col(o.to):null,t=new THREE.Color();
     let lo=Infinity,hi=-Infinity; if(c2){for(let i=0;i<n;i++){const y=g.attributes.position.getY(i);lo=Math.min(lo,y);hi=Math.max(hi,y);}}

@@ -1,6 +1,6 @@
 // Orrowmere: seven regions, six dark beacons and one spire.
 export const REGIONS=[
- {id:'meadow',name:'Dewmeadow',a:[0,115],g:'#86c05a',g2:'#a9d06a',cliff:'#a58f6c',fog:'#cfe6df',lv:[3,7],spawn:{larklet:4,thimbug:4,pollywisp:2,dandebun:2,gloamlet:1},bg:'#ffd27a',tune:0},
+ {id:'meadow',name:'Dewmeadow',a:[0,115],g:'#86c05a',g2:'#a9d06a',cliff:'#a58f6c',fog:'#cfe6df',lv:[2,6],spawn:{larklet:4,thimbug:4,pollywisp:2,dandebun:2,gloamlet:1},bg:'#ffd27a',tune:0},
  {id:'thicket',name:'Whisperwood',a:[-130,80],g:'#4f8f55',g2:'#6fa35a',cliff:'#6d6457',fog:'#a9cfbd',lv:[9,13],spawn:{capling:4,spindlet:4,gloamlet:3,thimbug:1,bramblewing:.5,dandebun:1},bg:'#9be07f',tune:1},
  {id:'coast',name:'Saltglass Coast',a:[130,80],g:'#e3d199',g2:'#c9cf83',cliff:'#c9a274',fog:'#cdeaf2',lv:[15,19],spawn:{pinchpot:4,finnow:4,jellume:3,pollywisp:1,solark:.4},bg:'#7fdcff',tune:2},
  {id:'fen',name:'Lullaby Fen',a:[-135,-50],g:'#6f8a5a',g2:'#8a8f5c',cliff:'#5d5a4d',fog:'#b3c2bd',lv:[21,25],spawn:{bogglet:4,slitherose:4,sandglum:3,lanterneel:1,noctreign:.5},bg:'#c7a5ff',tune:3},
@@ -35,11 +35,11 @@ export const NPCS=[
 ];
 export const WARDENS=[
  {id:'w0',b:0,name:'Warden Clover',title:'of Dewmeadow',look:h(F,'curls','#a35a2c',S[2],'orchard'),smart:.55,balms:0,team:[['thimbug',7],['dandebun',8],['larklet',10]],intro:'Oh! A keeper with a lit lantern! I’d hand you the beacon, honestly, but the flame only trusts someone who’s been tested.',win:'Ha! Look at it go! I’d forgotten how warm it was.',prize:{brasslantern:3},pay:400},
- {id:'w1',b:1,name:'Warden Thackeray',title:'of Whisperwood',look:h(M,'long','#4f9e74',S[4],'scholar',{glasses:true}),smart:.65,balms:1,team:[['capling',14],['spindlet',15],['gloamlet',16],['bramblewing',17]],intro:'Shh. The trees are deciding about you. …They say loud, but kind. Let’s find out about brave.',win:'The trees are applauding. It sounds like wind to most people.',prize:{bigbalm:3},pay:700},
+ {id:'w1',b:1,name:'Warden Thackeray',title:'of Whisperwood',look:h(M,'long','#4f9e74',S[4],'scholar',{glasses:true}),smart:.55,balms:0,team:[['gloamlet',12],['spindlet',13],['capling',15]],intro:'Shh. The trees are deciding about you. …They say loud, but kind. Let’s find out about brave.',win:'The trees are applauding. It sounds like wind to most people.',prize:{bigbalm:3},pay:700},
  {id:'w2',b:2,name:'Warden Marisol',title:'of Saltglass',look:h(F,'ponytail','#2a2028',S[3],'harbour'),smart:.7,balms:1,team:[['finnow',21],['pinchpot',22],['jellume',22],['lanterneel',24]],intro:'I’ve kept this rock through nine hurricanes and one very bad marriage. You’ll need to blow harder than both.',win:'There she is. Ships will see that for forty miles.',prize:{emberwick:2},pay:1000},
  {id:'w3',b:3,name:'Warden Ode',title:'of the Fen',look:h(M,'bob','#7d5bb5',S[0],'festival',{palette:['#5b4a94','#a8f0dc','#2a2140']}),smart:.78,balms:1,team:[['bogglet',27],['slitherose',28],['sandglum',28],['toadstoic',29],['boghemoth',30]],intro:'I used to sing the marsh to sleep. The Hush has been doing it for me. I hate how good it is.',win:'Ah. I’d missed the frogs.',prize:{starlantern:3},pay:1400},
  {id:'w4',b:4,name:'Warden Bruna',title:'of Cinder Reach',look:h(F,'short','#c8453f',S[4],'storm',{nohat:true,palette:['#b5452c','#ffcf5c','#2b2430']}),smart:.85,balms:2,team:[['sootmoth',32],['smeltle',33],['hourlorn',34],['bearnace',35],['forgeheart',36]],intro:'My beacon’s sat cold on top of a volcano. Do you know how embarrassing that is? Come on. Hit me.',win:'THAT’S a fire! Somebody put the kettle on!',prize:{fullbalm:3},pay:1900},
- {id:'w5',b:5,name:'Warden Sten',title:'of Frostcrown',look:h(M,'buzz','#e8e2dc',S[1],'frost',{beard:true,nohat:true}),smart:.9,balms:2,team:[['shardling',38],['rimewyrm',40],['aurorelk',40],['hailith',41],['henjarl',42]],intro:'Five fires behind you. I watched each one catch. This is the last, and after it there’s only the dark itself. Be sure.',win:'Then I’m sure too. Go and wake it up.',prize:{starlantern:5,sunseed:1},pay:2600},
+ {id:'w5',b:5,name:'Warden Sten',title:'of Frostcrown',look:h(M,'buzz','#e8e2dc',S[1],'frost',{beard:true,nohat:true}),smart:.85,balms:1,team:[['shardling',36],['rimewyrm',38],['aurorelk',38],['hailith',38],['henjarl',40]],intro:'Five fires behind you. I watched each one catch. This is the last, and after it there’s only the dark itself. Be sure.',win:'Then I’m sure too. Go and wake it up.',prize:{starlantern:5,sunseed:1},pay:2600},
 ];
 const T=(id,name,x,z,look,smart,team,intro,win,pay,o={})=>({id,name,x,z,look,smart,team,intro,win,pay,...o});
 export const TRAINERS=[
@@ -69,4 +69,6 @@ const C=(x,z,...i)=>({x,z,i});
 export const PICKUPS=[C(-32,150,'starpetal'),C(45,88,'starpetal'),C(-85,66,'starpetal'),C(-118,122,'starpetal'),C(92,62,'starpetal'),C(155,112,'starpetal'),C(-110,-20,'starpetal'),
  C(30,150,'lantern',3),C(-40,92,'balm',2),C(42,54,'glowberry',2),C(-100,44,'brasslantern',2),C(-172,98,'bigbalm',2),C(-75,130,'clarity',2),C(70,72,'brasslantern',3),C(178,84,'emberwick',1),C(112,48,'glowberry',3),C(-172,-30,'starlantern',1),C(-100,-62,'bigbalm',3),C(-176,-84,'sunseed',1),
  C(172,-24,'fullbalm',1),C(108,-26,'starlantern',2),C(110,-112,'sunseed',1),C(60,-150,'starlantern',2),C(-60,-160,'fullbalm',2),C(-30,-176,'sunseed',1),C(-34,-22,'starlantern',3),C(36,-34,'fullbalm',2)];
-export const ROOK_STARTER={fernip:'skiffle',skiffle:'nubmole',nubmole:'fernip'};
+export const ROOK_STARTER={fernip:'nubmole',nubmole:'skiffle',skiffle:'fernip'}; // the one yours is strong against
+// foe = damage you take, me = damage you deal
+export const EASE={story:{name:'Relaxed',foe:.45,me:1.3},normal:{name:'Normal',foe:.66,me:1.15},hard:{name:'Tough',foe:.84,me:1.05}};

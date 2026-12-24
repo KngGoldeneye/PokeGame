@@ -1,3 +1,4 @@
+import {TYPE_MOVES,EXTRA} from './moves.js';
 // look: consumed by models/creature.js
 // learn: [level, move]
 const list=[]; 
@@ -31,7 +32,7 @@ S('thimbug','Thimbug',['bloom'],'bug',{main:'#b6d957',belly:'#eef7c0',accent:'#f
 S('bramblewing','Bramblewing',['bloom','dawn'],'bug',{main:'#8fc24a',belly:'#f3f7c8',accent:'#ff6f9f',dark:'#36482a',shell:'petal',wings:'#ffd1e2',fly:true,size:.9},[66,58,66,82,76,74],'hearty',
  [[1,'leaflick'],[4,'pollenpop'],[9,'hunker'],[14,'sapsip'],[20,'daybeam'],[28,'lullspore'],[36,'firstlight']],{desc:'Meadows it naps in bloom twice the following spring.',catch:.3});
 S('pollywisp','Pollywisp',['tide'],'fish',{main:'#5bb8d8',belly:'#d7f5f2',accent:'#ffe27a',dark:'#205a75',lure:true,fins:'soft',size:.55},[52,42,44,56,52,48],'kindled',
- [[1,'spritz'],[4,'brinejet'],[9,'moonpool'],[14,'glint']],{evolve:['lanterneel',18],desc:'Its tail-light flickers when it is thinking. It flickers rarely.',catch:.7});
+ [[1,'spritz'],[7,'brinejet'],[11,'moonpool'],[14,'glint']],{evolve:['lanterneel',18],desc:'Its tail-light flickers when it is thinking. It flickers rarely.',catch:.7});
 S('dandebun','Dandebun',['bloom','storm'],'quad',{main:'#f2d06b',belly:'#fff5cf',accent:'#7bb04b',dark:'#6b4c1e',ears:'long',tail:'dandelion',back:'none',size:.6},[50,56,44,50,46,72],'swiftwake',
  [[1,'leaflick'],[5,'quickspark'],[10,'tailwind'],[16,'thornlash'],[24,'galeclaw'],[34,'rootrise']],{desc:'Loses its tail in a stiff breeze and grows forty more bunnies’ worth of rumours.',catch:.6,mood:'shy'});
 // ---- thicket
@@ -108,6 +109,10 @@ S('vesperoth','Vesperoth',['shade','storm'],'serpent',{main:'#2a1c47',belly:'#7a
  [[1,'gloom'],[1,'nightbite'],[1,'forkbolt'],[30,'dreadgaze'],[40,'eclipse'],[45,'thunderhead']],{desc:'The last evening of the old world. It only wanted to stay a little longer.',catch:.05,mood:'fierce',legend:true});
 S('solenne','Solenne',['dawn','ember'],'quad',{main:'#fff2cf',belly:'#ffffff',accent:'#ffb52e',dark:'#7a4a1c',ears:'leaf',horns:'sun',tail:'flame',back:'spots',lanky:true,wingsb:true,size:1.7},[112,98,96,126,110,106],'hearty',
  [[1,'glint'],[1,'daybeam'],[1,'cinderpounce'],[30,'halo'],[40,'firstlight'],[45,'meteorkiln']],{desc:'The first morning, and every one since.',catch:.08,legend:true});
+for(const s of list){ const add=(l,m)=>{if(m&&!s.learn.some(x=>x[1]===m))s.learn.push([l,m]);};
+  s.types.forEach((t,i)=>{const[a,b,c]=TYPE_MOVES[t];add(8+i*4,a);add(19+i*4,b);add(26+i*4,EXTRA[t]);add(38+i*4,c);});
+  if(['fernip','skiffle','nubmole'].includes(s.id))s.learn.find(x=>x[0]===6)[0]=4; // starters open with a real attack
+  s.learn.sort((x,y)=>x[0]-y[0]); }
 export const SPECIES=Object.fromEntries(list.map(s=>[s.id,s]));
 export const SPECIES_LIST=list;
 export const STARTERS=['fernip','skiffle','nubmole'];

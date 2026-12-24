@@ -23,3 +23,8 @@
 .title{align-items:flex-start;justify-content:flex-end;text-align:left;gap:26px;padding:24px calc(6vw + var(--sr)) calc(9vh + var(--sb)) calc(6vw + var(--sl))}.title h1{color:var(--sun);font-size:clamp(50px,12.5vw,176px);letter-spacing:-.025em;-webkit-text-stroke:clamp(7px,1.1vw,15px) var(--ink);text-shadow:0 .05em 0 var(--ink),0 0 .7em #ffb92166}.title p{font-size:clamp(18px,2.3vw,26px)}.title .bs{justify-content:flex-start}
 @media(max-width:760px){.pals div{width:46px;height:66px}.pals div::before{left:21px}.pals img{width:38px;height:38px;top:14px}.cmd{height:316px;padding:11px 14px 18px}.fcard.f0{bottom:calc(338px + var(--sb))}.maker{bottom:calc(8px + var(--sb))}.stick{bottom:calc(112px + var(--sb))}}
 @media(max-height:480px){.cmd{height:152px;padding:8px 16px 14px}.fcard.f0{bottom:calc(168px + var(--sb))}.title{padding-bottom:7vh;gap:14px}}
+/* showpiece attacks */
+.flash{position:absolute;inset:0;pointer-events:none!important;transition:opacity .38s ease-out;mix-blend-mode:screen;z-index:3}
+.ult{position:absolute;left:0;right:0;top:27%;height:clamp(74px,13vh,120px);pointer-events:none!important;z-index:4;display:flex;align-items:center;justify-content:center;background:linear-gradient(90deg,#0000,var(--d) 18% 82%,#0000);clip-path:polygon(0 18%,100% 0,100% 82%,0 100%);animation:ult 1.15s both}
+.ult b{font:400 clamp(34px,7vw,74px)/1 Caprasimo;color:#fff;-webkit-text-stroke:8px var(--ink);paint-order:stroke fill;text-shadow:0 0 26px var(--c);animation:ultb 1.15s both}
+@keyframes ult{0%{transform:scaleY(0)}14%{transform:scaleY(1)}80%{transform:scaleY(1);opacity:1}100%{transform:scaleY(.1);opacity:0}}@keyframes ultb{0%{transform:translateX(60vw)}20%{transform:translateX(12px)}80%{transform:translateX(-12px)}100%{transform:translateX(-60vw)}}
