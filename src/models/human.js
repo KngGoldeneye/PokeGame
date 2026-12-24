@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import {Sculpt,P,mats,mix} from '../core/toon.js'; import {face,jaw} from './face.js';
+import {Sculpt,P,mats,mix} from '../core/toon.js'; import {face,jaw} from './face.js'; import {GEAR} from './gear.js';
 const PI=Math.PI;
 export const SKINS=['#fbe0cc','#f3c9a5','#dfa679','#c1845a','#8f5a3c','#5d3a2a'];
 export const HAIR_COLORS=['#2a2028','#5a3524','#a35a2c','#e2b45a','#e8e2dc','#c8453f','#3f7fb8','#7d5bb5','#e985ab','#4f9e74'];
@@ -66,6 +66,7 @@ export class Human{
       J(j['arm'+R],'fore'+R,[q*.025,-.21,0],s=>{const rolled=o==='harbour'||o==='orchard';s.add(P.cap(1),rolled?sk:sleeve,[0,-.08,0],F?[.035,.07,.037]:[.047,.07,.049]).add(P.tor(.35),rolled?sleeve:B,[0,rolled?-.02:-.15,0],.043,[PI/2,0,0]).add(P.ball(),o==='frost'?B:sk,[0,-.205,.005],[.046,.058,.046]);});
       J(j.hips,'leg'+R,[q*.082,-.03,0],s=>{s.add(P.cap(1),legC,[0,-.15,0],[F?.072:.078,.13,F?.076:.084]);});
       J(j['leg'+R],'shin'+R,[0,-.32,0],s=>{const tall=o==='storm'||o==='trail'||o==='warden'||o==='frost';s.add(P.cap(1),tall?boot:legC,[0,-.13,0],F?[tall?.058:.05,.11,tall?.062:.053]:[tall?.074:.066,.11,tall?.077:.068]);if(tall)s.add(P.tor(.3),o==='frost'?B:mix(boot,'#fff',.15),[0,-.02,0],.062,[PI/2,0,0]);s.add(P.ball(),boot,[0,-.3,.04],[.07,.06,.12]).add(P.box(),mix(boot,'#fff',.55),[0,-.35,.04],[.125,.025,.22]);});}
+    if(cfg.gear){ const dress=GEAR[cfg.gear]; dress((name,fn,pos,parent)=>{let g=j[name];if(name==='cape'&&g){g.removeFromParent();g=null;}if(!g){g=new THREE.Group();g.position.set(...(pos||[0,0,0]));(parent==='root'?root:j[parent||'torso']).add(g);j[name]=g;}const s=new Sculpt();fn(s);s.build(m,g);},F,cfg.gearN||1); }
     this.obj.traverse(n=>{if(n.isMesh)n.userData.h=1;}); }
   play(a){this.act=a;this.at=0;}
   update(dt){ this.t+=dt;this.at+=dt; const j=this.j,t=this.t,v=this.speed,S=Math.sin,mv=Math.min(1,v/5),run=Math.max(0,Math.min(1,(v-7)/5)); const w=this.ph=(this.ph||0)+dt*(v>0.2?5+v*.75:0);
@@ -74,6 +75,7 @@ export class Human{
     const el=-.25-1.1*run-.25*mv; rr(j.armR,a*.9,0,.12+S(t*1.8)*.02);rr(j.armL,-a*.9,0,-.12-S(t*1.8)*.02);rr(j.foreR,el);rr(j.foreL,el);
     rr(j.hips,.05*mv+.16*run,a*.12);rr(j.torso,S(t*1.8)*.012,-a*.22);rr(j.head,-.04*mv-.12*run+S(t*.9)*.02,S(t*.5)*.08*(1-mv)+a*.08); j.hips.position.y=.72+Math.abs(S(w))*.05*mv+S(t*1.8)*.004;
     if(j.cape)rr(j.cape,.08+.5*mv+.3*run+S(t*5)*.05*mv); if(j.hairb)rr(j.hairb,.1+.35*mv+S(w*2)*.08*mv+S(t*2)*.02);
+    if(j.halo){j.halo.rotation.y=t*.7;j.halo.position.y=S(t*1.3)*.06;} if(j.hairb2)rr(j.hairb2,.12+.6*mv+S(t*3)*.07,0,S(t*2.1)*.09);
     this.blink-=dt;if(j.eyes){j.eyes.material.map=j.eyes.userData.T[this.blink<.11?1:0];if(this.blink<0)this.blink=2+Math.random()*4;}
     if(this.air){rr(j.legR,-.7);rr(j.legL,.25);rr(j.shinR,1);rr(j.shinL,.6);rr(j.armR,-.5,0,.9);rr(j.armL,-.5,0,-.9);}
     if(this.act==='wave'){rr(j.armR,0,0,2.5+S(t*9)*.25);rr(j.foreR,0,0,.3+S(t*9)*.35);if(this.at>1.8)this.act=null;}
