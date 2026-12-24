@@ -1,18 +1,18 @@
 import * as THREE from 'three';
-import {Sculpt,P,mats,mix} from '../core/toon.js'; import {face,jaw} from './face.js'; import {GEAR} from './gear.js';
+import {Sculpt,P,mats,mix} from '../core/toon.js'; import {face,jaw} from './face.js'; import {GEAR,HERO} from './gear.js';
 const PI=Math.PI;
 export const SKINS=['#fbe0cc','#f3c9a5','#dfa679','#c1845a','#8f5a3c','#5d3a2a'];
 export const HAIR_COLORS=['#2a2028','#5a3524','#a35a2c','#e2b45a','#e8e2dc','#c8453f','#3f7fb8','#7d5bb5','#e985ab','#4f9e74'];
 export const HAIRS={feminine:[['long','Long'],['bob','Bob'],['ponytail','Ponytail'],['braids','Braids'],['bun','Bun'],['curls','Curls'],['short','Short'],['pixie','Tousled']],masculine:[['short','Short'],['pixie','Tousled'],['swept','Swept'],['curls','Curls'],['buzz','Buzz'],['ponytail','Ponytail'],['bob','Bob'],['long','Long']]};
 export const OUTFITS={
-  trail:{name:'Trailkeeper',desc:'Hooded coat, sturdy boots, many pockets.',c:['#2f7d76','#f0b23c','#5a4636']},
-  harbour:{name:'Harbour',desc:'Striped knit and rolled sleeves.',c:['#f6efe0','#2f5fa8','#3a4766']},
-  orchard:{name:'Orchard',desc:'Dungarees and a sun hat.',c:['#e2703f','#4a78b0','#f0d9a0']},
-  festival:{name:'Festival',desc:'A flared tunic with a bright sash.',c:['#c23a5e','#ffd166','#4b2a4f']},
-  storm:{name:'Stormchaser',desc:'Oilskin coat and tall boots.',c:['#f2b92e','#38435e','#2b3040']},
-  scholar:{name:'Scholar',desc:'Cape, waistcoat and a good book.',c:['#5b4a94','#e9e2f2','#33294f']},
-  frost:{name:'Highlander',desc:'Fur collar, quilted all through.',c:['#7fb6d6','#fff8ee','#4a5a7a'],need:4,hint:'Relight four beacons'},
-  warden:{name:'Lightwarden',desc:'White and gold. You earned it.',c:['#fdf6e6','#f2a93b','#6b4a2c'],need:7,hint:'Finish the story'},
+  trail:{name:'Trailkeeper',desc:'Half cloak, scout goggles and a map tube.',c:['#2f7d76','#f0b23c','#5a4636']},
+  harbour:{name:'Harbour',desc:'Sailor cape, rope harness, glass float.',c:['#f6efe0','#2f5fa8','#3a4766']},
+  orchard:{name:'Orchard',desc:'Leaf mantle, seed belt, blossom hat.',c:['#e2703f','#4a78b0','#f0d9a0']},
+  festival:{name:'Festival',desc:'Ribbon wings, bell sash, moon mask.',c:['#c23a5e','#ffd166','#4b2a4f']},
+  storm:{name:'Stormchaser',desc:'Lightning rods and glowing coils.',c:['#f2b92e','#38435e','#2b3040']},
+  scholar:{name:'Scholar',desc:'Starlit cape and runes that follow you.',c:['#5b4a94','#e9e2f2','#33294f']},
+  frost:{name:'Highlander',desc:'Ice crystals, great ruff, twin picks.',c:['#7fb6d6','#fff8ee','#4a5a7a'],need:4,hint:'Relight four beacons'},
+  warden:{name:'Lightwarden',desc:'Wings of light and a sun halo. You earned it.',c:['#fdf6e6','#f2a93b','#6b4a2c'],need:7,hint:'Finish the story'},
 };
 export const PALETTES=[null,['#2f7d76','#f0b23c','#5a4636'],['#c8453f','#fdf0d5','#40303a'],['#3f6fb8','#ffd166','#2c3650'],['#5f9f4a','#fbe8b0','#4a3a2a'],['#e07aa3','#fff1f5','#5a3f66'],['#2b2b38','#ff7a4d','#1b1b26'],['#8a63c9','#a8f0dc','#35264f']];
 function hair(s,back,style,c,F){ const d=mix(c,'#000000',.2),l=mix(c,'#ffffff',.018);
@@ -66,7 +66,7 @@ export class Human{
       J(j['arm'+R],'fore'+R,[q*.025,-.21,0],s=>{const rolled=o==='harbour'||o==='orchard';s.add(P.cap(1),rolled?sk:sleeve,[0,-.08,0],F?[.035,.07,.037]:[.047,.07,.049]).add(P.tor(.35),rolled?sleeve:B,[0,rolled?-.02:-.15,0],.043,[PI/2,0,0]).add(P.ball(),o==='frost'?B:sk,[0,-.205,.005],[.046,.058,.046]);});
       J(j.hips,'leg'+R,[q*.082,-.03,0],s=>{s.add(P.cap(1),legC,[0,-.15,0],[F?.072:.078,.13,F?.076:.084]);});
       J(j['leg'+R],'shin'+R,[0,-.32,0],s=>{const tall=o==='storm'||o==='trail'||o==='warden'||o==='frost';s.add(P.cap(1),tall?boot:legC,[0,-.13,0],F?[tall?.058:.05,.11,tall?.062:.053]:[tall?.074:.066,.11,tall?.077:.068]);if(tall)s.add(P.tor(.3),o==='frost'?B:mix(boot,'#fff',.15),[0,-.02,0],.062,[PI/2,0,0]);s.add(P.ball(),boot,[0,-.3,.04],[.07,.06,.12]).add(P.box(),mix(boot,'#fff',.55),[0,-.35,.04],[.125,.025,.22]);});}
-    if(cfg.gear){ const dress=GEAR[cfg.gear]; dress((name,fn,pos,parent)=>{let g=j[name];if(name==='cape'&&g){g.removeFromParent();g=null;}if(!g){g=new THREE.Group();g.position.set(...(pos||[0,0,0]));(parent==='root'?root:j[parent||'torso']).add(g);j[name]=g;}const s=new Sculpt();fn(s);s.build(m,g);},F,cfg.gearN||1); }
+    const dress=GEAR[cfg.gear]||(!cfg.npc&&HERO[o]);if(dress){ dress((name,fn,pos,parent)=>{let g=j[name];if(name==='cape'&&g){g.removeFromParent();g=null;}if(!g){g=new THREE.Group();g.position.set(...(pos||[0,0,0]));(parent==='root'?root:j[parent||'torso']).add(g);j[name]=g;}const s=new Sculpt();fn(s);s.build(m,g);},F,cfg.gear?cfg.gearN||1:{A,B,C,hat:!cfg.nohat}); }
     this.obj.traverse(n=>{if(n.isMesh)n.userData.h=1;}); }
   play(a){this.act=a;this.at=0;}
   update(dt){ this.t+=dt;this.at+=dt; const j=this.j,t=this.t,v=this.speed,S=Math.sin,mv=Math.min(1,v/5),run=Math.max(0,Math.min(1,(v-7)/5)); const w=this.ph=(this.ph||0)+dt*(v>0.2?5+v*.75:0);
