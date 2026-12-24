@@ -1,4 +1,5 @@
-import {TYPE_MOVES,EXTRA} from './moves.js';
+import {MOVES,TYPE_MOVES,EXTRA} from './moves.js';
+import {SIG,sigId} from './signatures.js';
 // look: consumed by models/creature.js
 // learn: [level, move]
 const list=[]; 
@@ -109,7 +110,10 @@ S('vesperoth','Vesperoth',['shade','storm'],'serpent',{main:'#2a1c47',belly:'#7a
  [[1,'gloom'],[1,'nightbite'],[1,'forkbolt'],[30,'dreadgaze'],[40,'eclipse'],[45,'thunderhead']],{desc:'The last evening of the old world. It only wanted to stay a little longer.',catch:.05,mood:'fierce',legend:true});
 S('solenne','Solenne',['dawn','ember'],'quad',{main:'#fff2cf',belly:'#ffffff',accent:'#ffb52e',dark:'#7a4a1c',ears:'leaf',horns:'sun',tail:'flame',back:'spots',lanky:true,wingsb:true,size:1.7},[112,98,96,126,110,106],'hearty',
  [[1,'glint'],[1,'daybeam'],[1,'cinderpounce'],[30,'halo'],[40,'firstlight'],[45,'meteorkiln']],{desc:'The first morning, and every one since.',catch:.08,legend:true});
-for(const s of list){ const add=(l,m)=>{if(m&&!s.learn.some(x=>x[1]===m))s.learn.push([l,m]);};
+const grown=new Set(list.filter(s=>s.evolve).map(s=>s.evolve[0]));
+for(const s of list){ const g=SIG[s.id],lv=s.legend?3:!s.evolve&&(grown.has(s.id)||s.look.size>1.2)?2:grown.has(s.id)?1:0; // signature: stronger at each stage
+  MOVES[sigId(s.id)]={id:sigId(s.id),name:g.name,type:g.type,cat:g.cat,pow:[52,72,96,122][lv],acc:[98,96,94,92][lv],cost:[2,3,4,5][lv],vfx:'sig',desc:g.desc,sig:s.id,...g.fx}; s.learn.push([lv?1:4,sigId(s.id)]);
+  const add=(l,m)=>{if(m&&!s.learn.some(x=>x[1]===m))s.learn.push([l,m]);};
   s.types.forEach((t,i)=>{const[a,b,c]=TYPE_MOVES[t];add(8+i*4,a);add(19+i*4,b);add(26+i*4,EXTRA[t]);add(38+i*4,c);});
   if(['fernip','skiffle','nubmole'].includes(s.id))s.learn.find(x=>x[0]===6)[0]=4; // starters open with a real attack
   s.learn.sort((x,y)=>x[0]-y[0]); }

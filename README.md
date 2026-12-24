@@ -3,7 +3,7 @@
 An original 3D creature-catching adventure for the browser. The Hush has put out the six beacons of Orrowmere. Design a keeper, choose a starter, befriend the island's glims and bring the morning back.
 
 - One open island with seven regions, a day and night cycle, towns, shops, hidden items and side quests
-- 49 original glims with evolutions, traits, tempers and rare gilded colours, up to level 60
+- 49 original glims, each with its own signature attack and way of moving, plus evolutions, traits, tempers and rare gilded colours, up to level 60
 - Turn-based battles built on Glow: save it up, brace, then spend it on bigger moves
 - Six wardens, a rival, a final boss, and more after the ending
 - Female or male hero, eight outfits, hair, skin and colour options

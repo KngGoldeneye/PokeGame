@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import {Sculpt,P,mats,mix,toonMat,col} from '../core/toon.js';
-import {SPECIES} from '../data/species.js';
+import {SPECIES} from '../data/species.js'; import {SIG} from '../data/signatures.js';
 const PI=Math.PI, cache=new Map();
 // 0 young, 1 grown, 2 final or fully grown, 3 legend
 const from={};for(const k in SPECIES)if(SPECIES[k].evolve)from[SPECIES[k].evolve[0]]=k;
@@ -191,7 +191,7 @@ function template(id,gilded){ const k=id+(gilded?'*':''); if(cache.has(k)) retur
   store.eyes.name='eyes'; cache.set(k,{root,meta}); return cache.get(k); }
 export class Creature{
   constructor(id,o={}){ const t=template(id,o.gilded); this.id=id; this.meta=t.meta; this.obj=new THREE.Group(); this.inner=t.root.clone(true); this.obj.add(this.inner); this.size=t.meta.size*(o.scale||1); this.inner.scale.setScalar(this.size);
-    this.mat=null; const mm=toonMat(); this.toon=mm; this.j={}; this.inner.traverse(n=>{ if(n.isMesh&&n.material.isMeshToonMaterial) n.material=mm; if(n.name) this.j[n.name]=n; if(n.isGroup) n.userData={p:n.position.clone(),r:n.rotation.clone()}; });
+    this.mat=null; const mm=toonMat(); this.toon=mm; this.g=SIG[id].g; this.ph=Math.random()*6; this.ex=null; this.j={}; this.inner.traverse(n=>{ if(n.isMesh&&n.material.isMeshToonMaterial) n.material=mm; if(n.name) this.j[n.name]=n; if(n.isGroup) n.userData={p:n.position.clone(),r:n.rotation.clone()}; });
     if(!this.j.head) this.j.head=this.j.body; this.t=Math.random()*9; this.speed=0; this.mode='idle'; this.at=0; this.sleep=false; this.blink=2; }
   get height(){return this.size*(this.meta.plan==='quad'&&SPECIES[this.id].look.lanky?1.75:1.35);}
   get centerY(){return this.size*(this.meta.serp?.65:this.meta.bodyY+.1);}
@@ -203,7 +203,7 @@ export class Creature{
     this.blink-=dt; if(j.eyes){ const cl=this.sleep||this.mode==='faint'||this.blink<.12; j.eyes.scale.y=cl?.12:1; j.eyes.position.y=cl?.05:0; if(this.blink<0)this.blink=1.5+Math.random()*4; }
     let up=0,tilt=0; if(this.meta.fly){ up=S(t*2.2)*.07; } else up=Math.abs(S(w))*.09*mv+S(t*2)*.008;
     if(this.meta.serp){ const L=this.meta.names.filter(n=>n.startsWith('seg')).length; const hd=j.head; const hx=S(t*1.4)*.08,hy=.88+S(t*2)*.04; hd.position.set(hx,hy,.32); hd.rotation.set(S(t*1.7)*.06,S(t*1.1)*.12,0);
-      const pts=k=>{ if(k<.42){const u=k/.42;return[hx*(1-u)+S(t*1.4-u*2)*.07,hy-.12-(hy-.3)*u*u*(3-2*u)*1.0,.2-.35*S(u*3.14)+u*.05-.02];} const u=(k-.42)/.58;return[S(u*6+t*(1.4+mv*5))*(.32+.1*u),.17-.05*u,.25-u*1.35];};
+      const pts=k=>{ if(k<.42){const u=k/.42;return[hx*(1-u)+S(t*1.4-u*2)*.07,hy-.12-(hy-.3)*u*u*(3-2*u)*1.0,.2-.35*S(u*3.14)+u*.05-.02];} const u=(k-.42)/.58;return[S(u*(5+this.g.f*1.5)+t*(1.4+mv*5)*(.6+this.g.f*.4))*(.24+.1*u+this.g.x*.55),.17-.05*u,.25-u*1.35];};
       for(let i=0;i<L;i++){const g=j['seg'+i],a=pts(i/L+.04),b=pts(i/L-.02);g.position.set(...a);g.rotation.set(-Math.atan2(b[1]-a[1],Math.hypot(b[0]-a[0],b[2]-a[2])),Math.atan2(b[0]-a[0],b[2]-a[2]),0);} up=0; }
     else { set('head',S(t*1.7)*.05-(mv*.05),S(t*.9)*.14*(1-mv),S(t*1.3)*.03); if(j.head===j.body)j.body.rotation.set(S(t*1.6)*.05,S(t*1.1)*.08,S(t*1.9)*.04);
       set('tail',S(t*3)*.08,S(t*(4+mv*5))*.35,0); const g=S(w)*.75*mv;
@@ -220,5 +220,13 @@ export class Creature{
     if(this.mode==='brace'){ const u=Math.min(1,a/.7); sy=1-S(u*3.14)*.2; sc=1+S(u*3.14)*.1; if(u>=1)this.mode='idle'; }
     if(this.mode==='joy'){ const u=a%.5/.5; up+=S(u*3.14)*.4; sy=1+S(u*6.28)*.08; if(a>1.5)this.mode='idle'; }
     if(this.mode==='faint'){ const u=Math.min(1,a/.9); sy=1-u*.35; I.rotation.z=u*u*1.35; I.position.set(0,-.05*u+ (this.meta.fly?-this.meta.bodyY*.6*this.size*u:0),0); I.scale.set(this.size,this.size*sy,this.size); return; }
-    I.rotation.set(tilt,0,0); I.position.set(ox*this.size,up*this.size,oz*this.size); I.scale.set(this.size*sc,this.size*sc*sy*(this.sleep?.9:1),this.size*sc); }
+    // its own way of moving: strong on the go, a hint of it while standing
+    const g=this.g,k=this.sleep?0:.2+.8*mv; this.ph+=dt*(1.6+mv*5.5)*g.f; const q=this.ph; let rx=tilt,ry=0,rz=0,sx=sc;
+    up+=Math.abs(S(q))*g.h*(this.sleep?0:mv+.12*(1-mv)); rz+=S(q)*g.r*k; rx+=S(q*2)*Math.abs(g.p)*.5*k+(g.p<0?g.p:g.p*.5*mv); ry+=S(q)*g.y*k; ox+=Math.cos(q)*g.x*k*(this.meta.serp?.35:1); if(g.s>0){const z=Math.cos(q*2)*g.s*k;sy*=1-z;sx*=1+z*.55;}
+    if(!this.sleep&&this.mode==='idle'){ const c=(q*.16)%1,go=(a,b)=>c>a&&c<b?(c-a)/(b-a):-1,e=u=>u*u*(3-2*u); let u;
+      if(g.trick==='tumble'&&mv>.3&&(u=go(.6,.85))>=0)rx+=e(u)*2*PI,up+=S(u*PI)*.5; if(g.trick==='loop'&&(u=go(.55,.85))>=0)rz+=e(u)*2*PI,up+=S(u*PI)*.35; if(g.trick==='twirl'&&(u=go(.6,.9))>=0)ry+=e(u)*2*PI; if(g.trick==='rear'&&(u=go(.6,.85))>=0)rx-=S(u*PI)*.42,up+=S(u*PI)*.12;
+      if(g.trick==='flip'){const n=Math.floor(q*.16);rz+=(n%2?PI:0)+((u=go(.8,1))>=0?e(u)*PI:0);} if(g.trick==='stalk')sy*=1-.1*mv,rx+=.07*mv; if(g.trick==='sidle')ry+=1.15*mv; if(g.trick==='shiver')ox+=S(t*46)*.012*(1.2-mv); if(g.trick==='blink'&&(u=go(.7,.82))>=0){const z=Math.max(.04,Math.abs(u*2-1));sx*=z;oz+=(u-.5)*.5;} }
+    const X=this.ex; if(X){rx+=X.rx||0;ry+=X.ry||0;rz+=X.rz||0;{const y=X.y||0;up+=y>0?y/Math.max(1,this.size*1.15):y;}sy*=X.sy??1;sx*=X.sx??1;}
+    const h=this.meta.serp?.4:this.meta.bodyY; // turn about the middle of the body, not the feet
+    const cx=Math.cos(rx),cz=Math.cos(rz); I.rotation.set(rx,ry,rz); I.position.set((ox+S(rz)*h)*this.size,(up+h-h*cx*cz)*this.size,(oz-S(rx)*h*cz)*this.size); I.scale.set(this.size*sx,this.size*sc*sy*(this.sleep?.9:1),this.size*sx); }
 }

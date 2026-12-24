@@ -19,7 +19,7 @@ export function makeGlim(id,level,o={}){
   g.moves=o.moves||defaultMoves(g.known); g.hp=stat(g,'hp'); return g;
 }
 export function defaultMoves(known){ // newest four, but always keep a free one
-  let m=known.slice(-4); if(!m.some(x=>MOVES[x].cost===0)){const f=known.filter(x=>MOVES[x].cost===0)[0]; if(f) m=[f,...m.slice(-3)];} return m;
+  let m=known.slice(-4); const sig=known.filter(x=>MOVES[x].sig).pop(); if(sig&&!m.includes(sig))m=[...m.slice(-3),sig]; if(!m.some(x=>MOVES[x].cost===0)){const f=known.filter(x=>MOVES[x].cost===0)[0]; if(f) m=[f,...m.filter(x=>x!==sig).slice(-(sig?2:3)),...(sig?[sig]:[])];} return m;
 }
 export function stat(g,k){
   const b=SPECIES[g.id].base[k]+g.seed[k]*.8, L=g.level;
@@ -37,7 +37,8 @@ export function gainXp(g,amt,cap=MAX_LEVEL){ // returns list of {level,learned[]
   return out;
 }
 export function learnAt(g){ const got=[];
-  for(const [l,m] of SPECIES[g.id].learn) if(l<=g.level&&!g.known.includes(m)){g.known.push(m);got.push(m); if(g.moves.length<4) g.moves.push(m);} return got; }
+  for(const [l,m] of SPECIES[g.id].learn) if(l<=g.level&&!g.known.includes(m)){g.known.push(m);got.push(m); const old=MOVES[m].sig?g.moves.findIndex(x=>MOVES[x].sig):-1; if(old>=0)g.moves[old]=m; else if(g.moves.length<4) g.moves.push(m); // a new signature takes the old one's place
+   } return got; }
 export const canEvolve=g=>{const e=SPECIES[g.id].evolve; return e&&g.level>=e[1]?e[0]:null;};
 export function evolve(g){ const to=canEvolve(g); if(!to) return []; const r=g.hp/stat(g,'hp'); g.id=to; g.hp=Math.max(1,Math.round(stat(g,'hp')*r)); return learnAt(g); }
 export const healFull=g=>{g.hp=stat(g,'hp');g.status=null;};
