@@ -1,0 +1,25 @@
+/* Lantern skin: cut-glass panes, verdigris metal, flames for Glow, and a team of hanging lamps. */
+:root{--paper:#f1ecff;--soft:#e0d7f7;--sun:#ffb921;--metal:#2b8f86;--mute:#5b4d73;
+--pane:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cpath d='M12 0H48L60 12V48L48 60H12L0 48V12Z' fill='%232a1d3d'/%3E%3Cpath d='M13.2 3H46.8L57 13.2V44.8L46.8 55H13.2L3 44.8V13.2Z' fill='%23f1ecff'/%3E%3Cpath d='M15 6.5H45L53.5 15V43L45 51.5H15L6.5 43V15Z' fill='none' stroke='%232b8f86' stroke-width='1.5'/%3E%3C/svg%3E");
+--cut:polygon(12px 0,calc(100% - 12px) 0,100% 12px,100% calc(100% - 12px),calc(100% - 12px) 100%,12px 100%,0 calc(100% - 12px),0 12px);
+--flame:path('M7 0C8 4 13 6 13 11A6 6 0 0 1 1 11C1 8 4 7 4 4C5 5 6 5 7 0Z')}
+.card{background:none;border:3px solid transparent;border-radius:0;box-shadow:none;border-image:var(--pane) 20 fill/20px}
+.panel.card,.maker.card{border:0;border-image:none;background:var(--paper);clip-path:var(--cut);box-shadow:inset 0 0 0 4px var(--ink),inset 0 0 0 8px var(--paper),inset 0 0 0 9.5px var(--metal);padding:10px}
+.btn{border-radius:9px;background:#fff}.btn:hover,.sides button:hover{background:#ffe7a6}.btn.go:hover{background:#ffcd57}
+.talk .who{background:var(--metal);color:#fff;border-radius:7px;top:-24px;left:26px}.talk .more{background:var(--sun);clip-path:var(--flame);width:14px;height:18px;right:24px;bottom:18px}
+.tabs{background:var(--metal);border:0}.tabs button{color:#fff;min-height:46px}.tabs button.on{border-radius:0;margin:0;padding:13px 17px;background:var(--ink);color:var(--sun)}
+.row,.fit button,.dex button,.starters button.card{border-radius:9px}.starters button.card{border:3px solid var(--ink);border-image:none;background:#fff}.starters button.card:hover{background:#ffe7a6}.big img,.stats div{border-radius:9px}button.row:hover{background:#ffe7a6}
+.toasts div{border-radius:0;padding:12px 22px 15px}.goal{padding:12px 20px 16px}.aim{padding:18px 24px 22px}.fcard{padding:10px 16px 15px}.cmd{padding:13px 18px 19px}.talk{padding:24px 28px 26px}
+/* Glow */
+.pips i,.mvs em i{width:14px;height:18px;border:0;border-radius:0;box-shadow:none!important;background:#b9add0;clip-path:var(--flame)}.pips i.on,.mvs em i{background:#f08a00}.mvs em{gap:0}
+/* the team, hanging */
+.pals{gap:0;bottom:calc(14px + var(--sb));padding:12px 6px 0;border-top:4px solid var(--ink);border-radius:50% 50% 0 0/9px 9px 0 0}
+.pals div{width:54px;height:76px;margin:0 3px;border:0;border-radius:0;background:none;overflow:visible}.pals div::before{content:'';position:absolute;left:25px;top:-13px;width:4px;height:10px;background:var(--ink)}
+.pals div::after{content:'';position:absolute;inset:-4px 3px 0;background:linear-gradient(var(--ink) 0 11px,#0000 11px calc(100% - 9px),var(--ink) calc(100% - 9px));clip-path:polygon(30% 0,70% 0,100% 11px,100% calc(100% - 9px),88% 100%,12% 100%,0 calc(100% - 9px),0 11px)}
+.pals i{left:6px;right:6px;top:7px;bottom:8px;height:auto;border-radius:0;background:#4b3d63;border:solid var(--ink);border-width:0 3px;display:flex;align-items:flex-end}.pals i u{width:100%!important;height:var(--hp);background:linear-gradient(#ffe48a,#ffb921);transition:height .5s}
+.pals img{position:absolute;z-index:1;left:4px;top:15px;width:46px;height:46px}.pals div.ko img{filter:grayscale(1) brightness(.55)}
+.mini{border-color:var(--ink);box-shadow:0 0 0 2px var(--metal),0 5px 0 2px var(--ink)}
+/* title */
+.title{align-items:flex-start;justify-content:flex-end;text-align:left;gap:26px;padding:24px calc(6vw + var(--sr)) calc(9vh + var(--sb)) calc(6vw + var(--sl))}.title h1{color:var(--sun);font-size:clamp(50px,12.5vw,176px);letter-spacing:-.025em;-webkit-text-stroke:clamp(7px,1.1vw,15px) var(--ink);text-shadow:0 .05em 0 var(--ink),0 0 .7em #ffb92166}.title p{font-size:clamp(18px,2.3vw,26px)}.title .bs{justify-content:flex-start}
+@media(max-width:760px){.pals div{width:46px;height:66px}.pals div::before{left:21px}.pals img{width:38px;height:38px;top:14px}.cmd{height:316px;padding:11px 14px 18px}.fcard.f0{bottom:calc(338px + var(--sb))}.maker{bottom:calc(8px + var(--sb))}.stick{bottom:calc(112px + var(--sb))}}
+@media(max-height:480px){.cmd{height:152px;padding:8px 16px 14px}.fcard.f0{bottom:calc(168px + var(--sb))}.title{padding-bottom:7vh;gap:14px}}
