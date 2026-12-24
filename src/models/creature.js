@@ -7,10 +7,11 @@ const from={};for(const k in SPECIES)if(SPECIES[k].evolve)from[SPECIES[k].evolve
 export function tier(id){const s=SPECIES[id];if(s.legend)return 3;const pre=from[id];if(!pre)return s.look.size>=1.2?2:0;return s.evolve?1:2;}
 // each type grows its own kind of blade, always pointing along +y
 const KIT={ember:L=>[P.drop(),'#ff6a1f',{glow:true,to:'#ffe27a'},1,1],tide:L=>[P.drop(),L.accent,{to:mix(L.accent,'#ffffff',.5)},1.15,.35],bloom:L=>[P.drop(),'#2f7d3e',{to:'#b5e86a'},1.1,.4],storm:L=>[P.cone(4),'#ffc21f',{glow:true,to:'#fff7c4'},.8,.5],stone:L=>[P.cone(5),mix(L.dark,'#8d8478',.55),{to:'#e6ddcb'},1.05,1],frost:L=>[P.gem(),'#58b8ea',{to:'#f6feff'},.75,.75],shade:L=>[P.cone(6),L.dark,{to:L.accent},.85,.85],dawn:L=>[P.drop(),'#ffb84a',{glow:true,to:'#fff4c9'},.9,.35]};
-function power(root,L,m,j,T,types){ const [t1,t2]=[types[0],types[1]||types[0]],b=L.bulk||1,claw='#f3ead8';
-  const bl=(s,t,p,h,w,r,both=true)=>{const[g,c,o,kw,kz]=KIT[t](L);s[both?'two':'add'](g,c,p,[w*kw,h,w*kz],r,o);};
+function power(root,L,m,j,T,types){ const young=!T,K=young?.62:1; if(young)T=1; // youngsters wear small versions of the same gear
+  const [t1,t2]=[types[0],types[1]||types[0]],b=L.bulk||1,claw='#f3ead8';
+  const bl=(s,t,p,h,w,r,both=true)=>{const[g,c,o,kw,kz]=KIT[t](L);s[both?'two':'add'](g,c,p,[w*kw*(young?.85:1),h*K,w*kz*(young?.85:1)],r,o);};
   const on=(jn,fn)=>{if(!j[jn])return;const s=new Sculpt();fn(s);if(s.a.length||s.g.length)s.build(m,j[jn]);};
-  const mark=mix(L.main,L.dark,.6),fang=(s,x,y,z,k=1)=>s.two(P.cone(6),'#ffffff',[x,y,z],[.018*k,.07*k,.018*k],[PI,0,0]); const big=T>1,pl=L.plan;
+  const mark=mix(L.main,L.dark,.6),fang=(s,x,y,z,k=1)=>s.two(P.cone(6),'#ffffff',[x,y,z],[.018*k,.07*k*(young?.8:1),.018*k],[PI,0,0]); const big=T>1,pl=L.plan;
   const toes=(n0,y,z,sp,k=1)=>{for(let i=0;i<4;i++)on('leg'+i,s=>{for(const x of[-sp,0,sp])s.add(P.cone(6),claw,[x,y,z],[.024*k,.1*k,.024*k],[1.75,0,0]);});};
   if(pl==='quad'){ const lk=L.lanky,R=.34*(lk?.82:1);
     on('body',s=>{ if(!['wool','garden'].includes(L.back))for(let i=0;i<3;i++)s.two(P.ball(),mark,[.3*b*(lk?.8:1),.17,-.28+i*.2],[.12,.2,.04],[0,0,.5]);
@@ -37,7 +38,7 @@ function power(root,L,m,j,T,types){ const [t1,t2]=[types[0],types[1]||types[0]],
   if(pl==='golem'){ on('body',s=>{if(T){for(let i=0;i<3;i++)bl(s,i%2?t2:t1,[.42,.32+i*.04,.02-i*.12],.5-i*.07,.13,[-.3,0,-.75+i*.25]);}for(const[x,y,a]of[[.24,.2,.5],[.29,-.12,-.6]])s.two(P.box(),L.accent,[x,y,.29],[.035,.2,.05],[0,.5,a],{glow:true});});on('head',s=>{if(T){bl(s,t1,[.16,.16,0],.36,.085,[-.2,0,-.65]);s.two(P.cone(5),claw,[.08,-.13,.2],[.03,.12,.03],[.15,0,0]);}}); }
   if(pl==='serpent'){ on('head',s=>{fang(s,.09,-.17,.29,T?2:1.2);if(T){bl(s,t2,[.17,.2,-.06],big?.6:.36,.075,[-1.15,0,-.35]);bl(s,t1,[.24,.04,-.05],big?.4:.26,.07,[-1.35,0,-.85]);}}); if(T)for(let i=1;i<8;i+=2)on('seg'+i,s=>bl(s,i%4===1?t1:t2,[.13-i*.007,.06,-.02],.34-i*.022,.06,[-.7,0,-.95])); }
   if(big){ const o=J(root,'orbit',[0,L.plan==='serpent'?.55:(j.bodyY||.5)+.05,0],m,s=>{const n=T>2?9:6;for(let i=0;i<n;i++){const a=i/n*2*PI;const[g,c,op,kw,kz]=KIT[i%2?t2:t1](L);s.add(g,c,[Math.cos(a)*.86,Math.sin(a*2)*.2+(i%2)*.1,Math.sin(a)*.86],[.085*kw+.015,i%2?.2:.31,.085*Math.max(kz,.5)],[.25,-a,-.35],{...op,glow:true});}},j); }
-  if(T&&j.head&&j.head!==j.body){const st=!L.lanky&&pl!=='serpent',q=T>1?1:.45;if(st)j.body.scale.set(1+.17*q,1+.13*q,1+.1*q);j.head.scale.setScalar([1,.9,st?.74:.86,.84][T]);} }
+  if(T&&j.head&&j.head!==j.body){const st=!L.lanky&&pl!=='serpent',q=T>1?1:young?.15:.45;if(st)j.body.scale.set(1+.17*q,1+.13*q,1+.1*q);j.head.scale.setScalar(young?.96:[1,.9,st?.74:.86,.84][T]);} }
 function gild(c,i){ const x=col(c),h={}; x.getHSL(h); return '#'+new THREE.Color().setHSL((h.h+.42+i*.03)%1,Math.min(1,h.s*.9+.15),h.l*.95+.03).getHexString(); }
 // joint helper: a group at pos holding a sculpt
 function J(parent,name,pos,m,fn,store){ const g=new THREE.Group(); g.position.set(...pos); g.name=name; const s=new Sculpt(); fn(s); s.build(m,g); parent.add(g); store[name]=g; g.userData.p=g.position.clone(); g.userData.r=g.rotation.clone(); return g; }
@@ -46,6 +47,9 @@ function eyes(head,m,store,L,{x=.2,y=.05,z=.38,r=.085,tilt=0,hollow=false}){
   const T=L._t,ir=L.bigeyes?L.accent:mix(L.accent,'#ffffff',.12);
   if(T&&!hollow){ s.two(P.ball(),'#17101f',[x,y,z-.01],[r*1.06,r*1.0,r*.55],[0,.3,.3]).two(P.ball(),ir,[x,y-r*.06,z+.005],[r*.86,r*.8,r*.6],[0,.3,.3],{glow:true}).two(P.ball(),'#120a18',[x-r*.08,y-r*.04,z+r*.42],[r*.2,r*.62,r*.26],[0,.2,0]).two(P.ball(),'#ffffff',[x-r*.26,y+r*.24,z+r*.56],[r*.17,r*.17,r*.12],[0,0,0],{glow:true});
     g.userData.lid=1; const ls=new Sculpt();ls.two(P.ball(),mix(L.main,L.dark,.55),[x+r*.05,y+r*.82,z+r*.02],[r*1.42,r*.44,r*.85],[0,.3,.42]);ls.build(m,head); }
+  else if(!hollow){ const k=L.bigeyes?1:1.1; s.two(P.ball(),'#17101f',[x,y,z],[r*1.0*k,r*1.12*k,r*.58],[0,.3,.12]).two(P.ball(),ir,[x,y-r*.1,z+r*.1],[r*.8*k,r*.86*k,r*.56],[0,.3,.12],{glow:true}).two(P.ball(),'#120a18',[x-r*.05,y-r*.04,z+r*.4],[r*.36,r*.54,r*.26],[0,.2,0]);
+    for(const q of[1,-1])s.add(P.ball(),'#ffffff',[q*x-r*.24,y+r*.3,z+r*.58],[r*.24,r*.26,r*.14],[0,0,0],{glow:true});
+    const ls=new Sculpt();ls.two(P.ball(),mix(L.main,L.dark,.62),[x+r*.04,y+r*1.0*k,z+r*.04],[r*1.32,r*.36,r*.8],[0,.3,.34]);ls.build(m,head); }
   else if(L.squint){ s.two(P.cap(1),L.dark,[x,y,z],[r*.28,r*.5,r*.28],[0,0,PI/2-.2]); }
   else if(hollow){ s.two(P.ball(),L.accent,[x,y,z],[r*.95,r*1.15,r*.4],[0,0,-.35],{glow:true}); }
   else{ if(L.bigeyes) s.two(P.ball(),L.accent,[x,y,z-.02],[r*1.05,r*1.1,r*.5],[0,.3,0]);
@@ -182,7 +186,7 @@ const PLANS={
 };
 function template(id,gilded){ const k=id+(gilded?'*':''); if(cache.has(k)) return cache.get(k);
   let L={...SPECIES[id].look}; if(gilded) ['main','accent','flower','wings','scarf'].forEach((c,i)=>{if(L[c])L[c]=gild(L[c],i);});
-  const root=new THREE.Group(), m=mats(.016), store={}; L._t=tier(id);BLUSH=L._t<2; PLANS[L.plan](root,L,m,store); power(root,L,m,store,L._t,SPECIES[id].types);
+  const root=new THREE.Group(), m=mats(.016), store={}; L._t=tier(id);BLUSH=false; PLANS[L.plan](root,L,m,store); power(root,L,m,store,L._t,SPECIES[id].types);
   const meta={names:Object.keys(store).filter(n=>store[n]?.isObject3D),fly:store.fly,serp:store.serp,bodyY:store.bodyY,plan:L.plan,size:L.size};
   store.eyes.name='eyes'; cache.set(k,{root,meta}); return cache.get(k); }
 export class Creature{
