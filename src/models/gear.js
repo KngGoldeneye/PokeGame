@@ -5,6 +5,8 @@ const pole=(s,c,top=1.35,r=.03)=>s.add(P.cyl(1,1,8),c,[.02,(top-.7)/2-.2,.02],[r
 const cape=(on,c,lin,len=.85,w=.36,rag=0)=>(len=Math.min(len,rag?.82:.92),on('cape',s=>{s.add(P.cyl(.5,1,16),c,[0,-len/2,-.03],[w,len,.1],[0,0,0],{to:lin});for(let i=0;i<9;i++)s.add(rag?P.cone(5):P.drop(),mix(c,lin,.25),[(i-4)*w*.22,-len-(rag?.06+.05*(i%3):0),-.04-Math.cos((i-4)*.3)*.05],[.055,rag?.3:.12,.035],[PI,0,(i-4)*.06]);},[0,.4,-.1]));
 const pads=(s,F,fn)=>{const x=F?.17:.24;for(const q of[1,-1])fn(q,q*x);};
 const orbiters=(on,n,R,y,fn)=>on('halo',s=>{for(let i=0;i<n;i++){const a=i/n*2*PI;fn(s,Math.cos(a)*R,y+(i%2)*.14,Math.sin(a)*R,a,i);}},[0,0,0],'root');
+// a stallkeeper's apron and hat, coloured for each town
+const keeper=(on,c,d,hat,extra)=>{on('torso',s=>{s.add(P.box(),c,[0,.0,.16],[.29,.56,.035],[-.09,0,0]).add(P.box(),d,[0,.08,.185],[.31,.05,.03]).add(P.box(),mix(c,'#ffffff',.3),[0,-.1,.2],[.17,.12,.02],[-.09,0,0]).add(P.tor(.2),d,[0,.4,0],[.13,.115,.16],[PI/2,0,0]);for(let i=0;i<3;i++)s.add(P.cyl(1,.8,6),'#ffd97a',[-.1+i*.1,-.19,.225],[.022,.06,.022],[0,0,0],G);});on('head',hat);extra?.();};
 export const GEAR={
  w0(on,F){ // harvest queen: crown of flowers, leaf mantle, sun-scythe
   on('head',s=>{for(let i=0;i<13;i++){const a=i/13*2*PI,c=['#ff86a5','#ffd34d','#fff6e0','#ff9f5c'][i%4],x=Math.cos(a)*.25,z=Math.sin(a)*.25-.03;s.add(P.drop(),'#4f9348',[x*1.04,.19,z*1.04],[.05,.16,.02],[Math.sin(a)*.9,-a,-Math.cos(a)*.9]);for(let k=0;k<5;k++)s.add(P.ball(),c,[x+Math.cos(k*1.256)*.036,.225+Math.sin(k*1.256)*.036,z+Math.sin(a)*.03],[.032,.03,.028]);s.add(P.ball(),'#ffe27a',[x+Math.cos(a)*.03,.225,z+Math.sin(a)*.04],.022,[0,0,0],G);}s.two(P.drop(),'#8fce60',[.2,.42,-.06],[.05,.34,.03],[-.2,0,-.45]);});
@@ -75,6 +77,51 @@ export const GEAR={
   cape(on,'#c8453f','#ffd9a0',.75,.32);
   on('torso',s=>{for(let i=0;i<15;i++){const a=i/15*2*PI;s.add(P.drop(),i%2?'#f4f8fb':'#b9cfe2',[Math.cos(a)*.21,.4,Math.sin(a)*.16],[.07,.2,.05],[PI-Math.sin(a)*.9,0,-Math.cos(a)*.9]);}for(let i=0;i<6;i++)s.add(P.tor(.2),'#d9b684',[-.02+i*.004,.21,0],[.2,.235,.12],[(i-3)*.07,.05*(i-3),-.65]);s.add(P.cyl(1,1,6),wood,[-.14,.55,-.2],[.022,1.1,.022]).add(P.box(),'#c8453f',[.04,.93,-.2],[.34,.28,.02],[0,0,-.06]).add(P.gem(),'#ffd166',[.04,.93,-.185],[.06,.09,.015],[0,0,0],G);});
   for(const k of['foreR','foreL'])on(k,s=>s.add(P.cyl(1,1,8),wood,[0,-.21,.14],[.024,.5,.024],[PI/2+.2,0,0]).add(P.cone(4),'#bfeaf8',[0,-.37,.37],[.035,.26,.035],[PI,0,0],{to:'#ffffff'}).add(P.cone(4),steel,[0,-.17,.37],[.03,.14,.03])); },
+ maren(on,F){ // elder: star shawl, crescent comb, lantern staff
+  on('head',s=>{for(let i=0;i<9;i++)s.add(P.ball(),gold,[Math.cos(.3+i*.32)*.17,.37+Math.sin(.3+i*.32)*.14,-.13],.017+.014*Math.sin(i/8*PI),[0,0,0],G);s.two(P.gem(),'#7ff0e4',[.225,-.12,0],[.022,.05,.022],[0,0,0],G);});
+  cape(on,'#33294f','#7a5fc0',.86,.4);
+  on('torso',s=>{for(let r=0;r<2;r++)for(let i=0;i<14;i++){const a=i/14*2*PI,q=.19+r*.07;s.add(P.drop(),r?'#5b4a94':'#7a68b8',[Math.cos(a)*q*1.1,.37-r*.08,Math.sin(a)*q*.85],[.07,.22,.025],[PI-Math.sin(a)*.85,0,-Math.cos(a)*.85]);if(i%2)s.add(P.gem(),'#ffe9a8',[Math.cos(a)*q*1.25,.31-r*.09,Math.sin(a)*q],[.016,.028,.016],[0,0,0],G);}});
+  on('foreR',s=>{pole(s,wood,1.35,.027);s.add(P.tor(.14,4.4),wood,[.1,1.22,.02],.14,[0,0,.7]).add(P.cyl(1,.8,6),'#ffd36a',[.12,1.1,.02],[.07,.16,.07],[0,0,0],G).add(P.cone(6),'#2b8f86',[.12,1.22,.02],[.1,.08,.1]);}); },
+ pell(on,F){ // training coach: headband, padded vest, whistle, practice baton
+  on('head',s=>s.add(P.tor(.14),'#ffd166',[0,.13,-.01],.24,[PI/2-.12,0,0]).add(P.drop(),'#ffd166',[.1,.06,-.29],[.04,.24,.015],[PI,0,.4]).add(P.drop(),'#e9a92c',[.03,.03,-.29],[.04,.26,.015],[PI,0,.1]));
+  on('torso',s=>{for(let i=0;i<3;i++)s.add(P.cyl(1,1,16),i%2?'#d9634a':'#f2f0e6',[0,.1+i*.095,0],[.205,.085,.165]);s.add(P.cyl(1,1,10),gold,[.05,.3,.18],[.03,.05,.03],[0,0,PI/2]);s.two(P.half(),'#d9634a',[.23,.37,0],[.09,.07,.1],[0,0,-.4]);});
+  on('foreR',s=>{s.add(P.cyl(1,1,10),'#e8dcc0',[.02,-.22,.22],[.03,.62,.03],[PI/2+.1,0,0]).add(P.cyl(1,1,10),'#d9634a',[.02,-.25,.5],[.055,.22,.055],[PI/2+.1,0,0]);}); },
+ tansy(on,F){ // festival maker: ribbon crown, petal wings, bunting
+  on('head',s=>{for(let i=0;i<9;i++){const a=i/9*2*PI;s.add(P.drop(),['#ffd34d','#ff86a5','#8fe3d0'][i%3],[Math.cos(a)*.23,.24,Math.sin(a)*.23-.03],[.06,.17,.025],[Math.sin(a)*.5,-a,-Math.cos(a)*.5]);}});
+  on('cape',s=>{for(const q of[1,-1])for(let i=0;i<4;i++)s.add(P.ball(),i%2?'#ffd1e2':'#ff9ecb',[q*(.2+i*.04),.02-i*.17,-.05],[.21-i*.025,.1,.018],[0,q*-.35,q*(.55-i*.38)]);},[0,.32,-.13]);
+  on('foreR',s=>{s.add(P.cyl(1,1,6),gold,[.02,.0,.06],[.018,.6,.018]);for(let i=0;i<5;i++){const a=i*1.256;s.add(P.ball(),'#ff9ecb',[.02+Math.cos(a)*.08,.36+Math.sin(a)*.08,.06],[.065,.05,.03],[0,0,a]);}s.add(P.ball(),'#ffe27a',[.02,.36,.09],.04,[0,0,0],G);}); },
+ orrin(on,F){ // nervous naturalist: spyglass hat, specimen jars, enormous notebook
+  on('head',s=>{s.add(P.half(),'#8a7a52',[0,.15,-.03],[.26,.21,.26]).add(P.cyl(1,1.05,20),'#8a7a52',[0,.15,-.03],[.36,.022,.36]).add(P.tor(.1),'#5a4636',[0,.18,-.03],.26,[PI/2,0,0]).add(P.cyl(1,.8,10),gold,[.17,.24,.16],[.045,.2,.045],[PI/2-.2,0,0]).add(P.cyl(1,1,10),'#8ff0ff',[.17,.26,.265],[.038,.02,.038],[PI/2-.2,0,0],G);});
+  on('torso',s=>{for(let i=0;i<3;i++)s.add(P.cyl(1,1,8),['#9ff5d2','#ffd36a','#ff9ecb'][i],[-.12+i*.12,.02,.19],[.034,.09,.034],[0,0,0],G).add(P.cyl(1,1,8),wood,[-.12+i*.12,.08,.19],[.026,.035,.026]);s.add(P.box(),'#7a5236',[0,.2,-.24],[.34,.4,.16]).add(P.cyl(1,1,8),'#d9c79a',[0,.45,-.24],[.075,.38,.075],[0,0,PI/2]);});
+  on('foreL',s=>s.add(P.box(),'#a8432f',[0,-.2,.13],[.27,.03,.34],[.3,0,0]).add(P.box(),'#fff6e2',[0,-.175,.135],[.25,.04,.32],[.3,0,0]));
+  on('foreR',s=>s.add(P.drop(),'#8fc4e8',[.02,-.12,.1],[.035,.34,.012],[.5,0,-.2])); },
+ juno(on,F){ // scout: cat-eared hood, bow, quiver
+  on('head',s=>s.add(P.half(),'#4a7a3a',[0,.12,-.07],[.262,.25,.24],[-.3,0,0]).two(P.cone(4),'#4a7a3a',[.15,.39,-.06],[.08,.17,.05],[-.1,0,-.25]).two(P.cone(4),'#ffb3cb',[.15,.385,-.035],[.045,.11,.03],[-.1,0,-.25]));
+  cape(on,'#4a7a3a','#a8c95a',.62,.29);
+  on('torso',s=>{s.add(P.cyl(1,.85,10),wood,[-.1,.24,-.24],[.07,.42,.07],[0,0,.3]);for(let i=0;i<4;i++)s.add(P.drop(),i%2?'#ff7a4d':'#fff6e2',[-.19+i*.03,.52,-.24],[.03,.14,.012],[0,0,.3]);});
+  on('foreL',s=>s.add(P.tor(.04,PI*.9),'#9a6a40',[0,-.2,-.12],[.38,.48,.4],[0,PI/2,PI*.55]).add(P.cyl(1,1,4),'#f4f0e0',[0,-.2,-.1],[.006,.9,.006])); },
+ bram(on,F){ // skipper: captain's cap, storm collar, telescope, parrot-bright scarf
+  on('head',s=>s.add(P.cyl(1.1,.9,18),'#fffaf0',[0,.25,-.03],[.25,.14,.25],[-.08,0,0]).add(P.cyl(1,1,18),'#24407a',[0,.17,-.02],[.247,.07,.247],[-.08,0,0]).add(P.half(),'#1b2a4a',[0,.14,.14],[.17,.025,.14]).add(P.gem(),gold,[0,.21,.235],[.04,.055,.02],[0,0,0],G));
+  on('torso',s=>{s.add(P.tor(.42),'#3fae8f',[0,.42,0],[.15,.13,.16],[PI/2-.12,0,0]).add(P.drop(),'#3fae8f',[.09,.22,.17],[.06,.34,.02],[PI,0,.15]);s.two(P.half(),gold,[.24,.37,0],[.09,.045,.09]);});
+  on('foreR',s=>{for(let i=0;i<3;i++)s.add(P.cyl(1,1,10),i%2?wood:gold,[.02,-.2,.06+i*.15],[.055-i*.01,.16,.055-i*.01],[PI/2,0,0]);s.add(P.cyl(1,1,10),'#8ff0ff',[.02,-.2,.44],[.03,.02,.03],[PI/2,0,0],G);}); },
+ isolde(on,F){ // would-be singer: shell tiara, wave cloak, conch horn
+  on('head',s=>{for(let i=0;i<5;i++)s.add(P.drop(),i%2?'#8fe3ff':'#ffd9e8',[(i-2)*.085,.25-Math.abs(i-2)*.03,.15],[.045,.17-Math.abs(i-2)*.03,.02],[-.25,0,-(i-2)*.28]);s.add(P.ball(),'#ffffff',[0,.2,.215],.026,[0,0,0],G);});
+  cape(on,'#2f7fb0','#c9f7ff',.85,.36); on('torso',s=>{for(let i=0;i<9;i++)s.add(P.ball(),i%2?'#fff6fb':'#8fe3ff',[Math.sin((i-4)*.33)*.15,.35-.06*Math.cos((i-4)*.33),.1+Math.cos((i-4)*.33)*.045],.024);});
+  on('foreR',s=>s.add(P.cone(12),'#ffb39a',[.02,-.2,.17],[.09,.3,.09],[-PI/2,0,0],{to:'#fff0e0'}).add(P.tor(.2),'#ff8f7a',[.02,-.2,.3],.085).add(P.cone(8),'#ffd9c7',[.02,-.12,.12],[.035,.1,.035])); },
+ hale(on,F){ // waiting brother: wolf-fur ruff, unlit lantern held out, broken grey mask at the belt
+  on('torso',s=>{for(let i=0;i<22;i++){const a=i/11*2*PI,r=i>10?.27:.2;s.add(P.drop(),i%2?'#8b93a0':'#5f6878',[Math.cos(a)*r*1.12,.41-(i>10?.07:0),Math.sin(a)*r*.82],[.075,.22,.055],[PI-Math.sin(a),0,-Math.cos(a)]);}s.add(P.ball(),'#efe9f5',[.17,.0,.16],[.08,.1,.035]).add(P.ball(),'#1b1426',[.15,.01,.19],[.016,.026,.012]).add(P.ball(),'#1b1426',[.2,.01,.185],[.016,.026,.012]);});
+  cape(on,'#3a4766','#8fa3b8',.8,.38,1);
+  on('foreR',s=>s.add(P.tor(.14),'#3b3444',[.02,-.27,.03],.05).add(P.cone(6),'#2b8f86',[.02,-.36,.03],[.11,.09,.11]).add(P.cyl(1,.85,6),'#ffe0a0',[.02,-.49,.03],[.075,.2,.075],[0,0,0],G).add(P.cyl(1,1,6),'#3b3444',[.02,-.61,.03],[.1,.04,.1])); },
+ yrsa(on,F){ // aurora watcher: antlered circlet, ribbon cloak, star chart
+  on('head',s=>s.add(P.tor(.09),steel,[0,.17,-.02],.245,[PI/2-.1,0,0]).two(P.cap(1),'#e8dcc4',[.22,.37,-.05],[.02,.13,.02],[0,0,-.45]).two(P.cap(1),'#e8dcc4',[.32,.5,-.05],[.016,.08,.016],[0,0,.1]).two(P.cap(1),'#e8dcc4',[.3,.42,0],[.014,.06,.014],[.6,0,-1]).add(P.gem(),'#7dffcf',[0,.2,.225],[.035,.055,.02],[0,0,0],G));
+  on('cape',s=>{for(let i=0;i<7;i++)s.add(P.ball(),mix('#7dffcf','#b48cff',i/6),[(i-3)*.085,-.38-Math.abs(i-3)*-.025,-.03],[.05,.42,.018],[0,0,(i-3)*.07],{to:mix('#c9ffe9','#e6d4ff',i/6)});},[0,.4,-.13]);
+  on('foreL',s=>s.add(P.box(),'#24305a',[0,-.2,.14],[.4,.012,.3],[.35,0,0]).add(P.cyl(1,1,8),gold,[.2,-.2,.14],[.02,.34,.02],[PI/2+.35,0,0]).add(P.cyl(1,1,8),gold,[-.2,-.2,.14],[.02,.34,.02],[PI/2+.35,0,0]).add(P.gem(),'#fff3c4',[.06,-.18,.1],[.018,.018,.018],[0,0,0],G).add(P.gem(),'#fff3c4',[-.07,-.2,.17],[.022,.022,.022],[0,0,0],G)); },
+ s0(on){keeper(on,'#d9634a','#ffd166',s=>{s.add(P.cyl(.8,1.1,16),'#d9634a',[0,.3,-.03],[.23,.24,.23],[-.06,0,.08]).add(P.cyl(1,1,20),'#d9634a',[0,.18,-.03],[.36,.025,.36]).add(P.tor(.13),'#ffd166',[0,.22,-.03],.245,[PI/2,0,0]).add(P.drop(),'#8fe3d0',[.22,.42,-.03],[.045,.26,.015],[0,0,-.4]);});},
+ s1(on){keeper(on,'#2f8fc0','#fff6e2',s=>{s.add(P.half(),'#2f8fc0',[0,.13,-.04],[.27,.2,.27]);for(let i=0;i<7;i++)s.add(P.drop(),i%2?'#fff6e2':'#ffb39a',[(i-3)*.07,.26-Math.abs(i-3)*.02,.13],[.05,.12,.02],[-.4,0,-(i-3)*.2]);s.add(P.ball(),'#ffffff',[0,.21,.21],.03,[0,0,0],G);});},
+ s2(on){keeper(on,'#7a4a3a','#a8ecff',s=>{s.add(P.half(),'#a8593f',[0,.14,-.03],[.275,.24,.275]).two(P.ball(),'#f4f0e6',[.24,.0,.0],[.055,.12,.09]);for(let i=0;i<12;i++){const a=i/12*2*PI;s.add(P.ball(),'#f4f0e6',[Math.cos(a)*.265,.15,Math.sin(a)*.265-.03],.05);}});},
+ s3(on){keeper(on,'#4f8a4a','#ffb3cb',s=>{s.add(P.half(),'#c8553d',[0,.17,-.03],[.33,.25,.33]).add(P.cyl(1,.6,18),'#f2dcc4',[0,.16,-.03],[.31,.05,.31]);for(let i=0;i<8;i++){const a=i*2.4;s.add(P.ball(),'#fff3dc',[Math.cos(a)*.24,.3-(i%3)*.05+.03,Math.sin(a)*.24-.03],[.045,.035,.045]);}});},
+ s4(on){keeper(on,'#4a4252','#ff8a2a',s=>{s.add(P.tor(.15),'#3a3036',[0,.14,-.02],.24,[PI/2-.15,0,0]).two(P.cyl(1,1,12),gold,[.085,.17,.205],[.066,.05,.066],[PI/2-.2,0,0]).two(P.cyl(1,1,12),'#ff9a3d',[.085,.175,.226],[.05,.03,.05],[PI/2-.2,0,0],G);});},
+ s5(on){keeper(on,'#5b4a94','#a8f0dc',s=>{s.add(P.cone(14),'#5b4a94',[0,.42,-.06],[.25,.52,.25],[-.18,0,.12],{to:'#a78ae6'}).add(P.cyl(1,1,20),'#5b4a94',[0,.18,-.03],[.38,.025,.38]).add(P.tor(.13),'#a8f0dc',[0,.21,-.03],.24,[PI/2,0,0]).add(P.gem(),'#fff0b8',[.07,.7,-.1],[.045,.07,.03],[0,0,0],G);});},
  acolyte(on,F){ // horned half-mask, robe, drifting shards
   on('head',s=>{s.two(P.cone(7),'#2a2040',[.2,.32,-.06],[.06,.36,.06],[-.35,0,-.5]).two(P.cone(6),'#b9a2ff',[.285,.48,-.13],[.024,.13,.024],[-.35,0,-.5],G).add(P.gem(),'#d9c2ff',[0,.2,.215],[.035,.07,.02],[0,0,0],G).two(P.box(),'#b9a2ff',[.08,-.05,.232],[.016,.13,.012],[0,.35,.1],G);});
   on('torso',s=>{s.add(P.cyl(.5,1.3,14),'#2a2040',[0,-.27,0],[.29,.86,.26],[0,0,0],{to:'#4a3d73'}).add(P.box(),'#6a55a8',[0,-.2,.24],[.13,.8,.03],[-.17,0,0]).add(P.tor(.12),'#b9a2ff',[0,-.02,.23],.05,[-.17,0,0],G);});

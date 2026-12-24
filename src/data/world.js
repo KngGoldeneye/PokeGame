@@ -23,15 +23,15 @@ const h=(body,hair,hc,skin,outfit,o={})=>({npc:true,body,hair,hairColor:hc,skin,
 const F='feminine',M='masculine',S=['#fbe0cc','#f3c9a5','#dfa679','#c1845a','#8f5a3c','#5d3a2a'];
 const hush={npc:true,outfit:'storm',palette:['#3a3150','#b9a2ff','#1d1730'],nohat:true,hood:true,mask:true,gear:'acolyte',scale:1.16};
 export const NPCS=[
- {id:'maren',name:'Elder Maren',x:3,z:124,kind:'elder',look:h(F,'bun','#e8e2dc',S[3],'scholar',{glasses:true})},
- {id:'pell',name:'Pell',x:-15,z:131,kind:'talk',look:h(M,'curls','#2a2028',S[4],'orchard',{nohat:true}),lines:['Moves cost Glow, those little lamps under a glim’s name. You get one back every turn.','Bracing gives an extra one and halves the damage. Brace first, then hit them with something enormous.']},
- {id:'tansy',name:'Tansy',x:17,z:136,kind:'quest',q:'petals',look:h(F,'braids','#a35a2c',S[1],'festival')},
- {id:'orrin',name:'Orrin',x:-6,z:143,kind:'quest',q:'guide',look:h(M,'swept','#e8e2dc',S[0],'harbour',{beard:true,glasses:true})},
- {id:'juno',name:'Juno',x:14,z:112,kind:'talk',look:h(F,'pixie','#e985ab',S[2],'trail',{palette:['#5f9f4a','#fbe8b0','#4a3a2a']}),lines:['Walk up behind a wild glim and you’ll start the fight with extra Glow.','They come out differently at night, too. The owls especially.']},
- {id:'bram',name:'Skipper Bram',x:126,z:104,kind:'quest',q:'finnow',look:h(M,'buzz','#5a3524',S[5],'storm',{beard:true})},
- {id:'isolde',name:'Isolde',x:112,z:100,kind:'talk',look:h(F,'long','#3f7fb8',S[0],'harbour'),lines:['When the Hush came the gulls stopped first. Then the bell-buoys. Then the talking.','If you light our beacon I’m going to sing so badly.']},
- {id:'hale',name:'Hale',x:-18,z:-134,kind:'quest',q:'hush',look:h(M,'long','#2a2028',S[2],'frost')},
- {id:'yrsa',name:'Yrsa',x:-9,z:-131,kind:'talk',look:h(F,'braids','#e2b45a',S[1],'frost'),lines:['Six beacons and the Hollow opens. Nobody up here is sure that’s good news.','Bring something with Dawn in it. Bring two.']},
+ {id:'maren',name:'Elder Maren',x:3,z:124,kind:'elder',look:h(F,'bun','#e8e2dc',S[3],'scholar',{glasses:true,nohat:true,gear:'maren'})},
+ {id:'pell',name:'Pell',x:-15,z:131,kind:'talk',look:h(M,'curls','#2a2028',S[4],'orchard',{nohat:true,gear:'pell'}),lines:['Moves cost Glow, those little lamps under a glim’s name. You get one back every turn.','Bracing gives an extra one and halves the damage. Brace first, then hit them with something enormous.']},
+ {id:'tansy',name:'Tansy',x:17,z:136,kind:'quest',q:'petals',look:h(F,'braids','#a35a2c',S[1],'festival',{nohat:true,gear:'tansy'})},
+ {id:'orrin',name:'Orrin',x:-6,z:143,kind:'quest',q:'guide',look:h(M,'swept','#e8e2dc',S[0],'harbour',{beard:true,glasses:true,nohat:true,gear:'orrin'})},
+ {id:'juno',name:'Juno',x:14,z:112,kind:'talk',look:h(F,'pixie','#e985ab',S[2],'trail',{palette:['#5f9f4a','#fbe8b0','#4a3a2a'],nohat:true,gear:'juno'}),lines:['Walk up behind a wild glim and you’ll start the fight with extra Glow.','They come out differently at night, too. The owls especially.']},
+ {id:'bram',name:'Skipper Bram',x:126,z:104,kind:'quest',q:'finnow',look:h(M,'buzz','#5a3524',S[5],'storm',{beard:true,nohat:true,gear:'bram'})},
+ {id:'isolde',name:'Isolde',x:112,z:100,kind:'talk',look:h(F,'long','#3f7fb8',S[0],'harbour',{nohat:true,gear:'isolde'}),lines:['When the Hush came the gulls stopped first. Then the bell-buoys. Then the talking.','If you light our beacon I’m going to sing so badly.']},
+ {id:'hale',name:'Hale',x:-18,z:-134,kind:'quest',q:'hush',look:h(M,'long','#2a2028',S[2],'frost',{nohat:true,gear:'hale'})},
+ {id:'yrsa',name:'Yrsa',x:-9,z:-131,kind:'talk',look:h(F,'braids','#e2b45a',S[1],'frost',{nohat:true,gear:'yrsa'}),lines:['Six beacons and the Hollow opens. Nobody up here is sure that’s good news.','Bring something with Dawn in it. Bring two.']},
 ];
 export const WARDENS=[
  {id:'w0',aura:'#ffcf4d',b:0,name:'Warden Clover',title:'of Dewmeadow',look:h(F,'curls','#a35a2c',S[2],'orchard',{nohat:true,gear:'w0',scale:1.24}),smart:.55,balms:0,team:[['thimbug',7],['dandebun',8],['larklet',10]],intro:'Oh! A keeper with a lit lantern! I’d hand you the beacon, honestly, but the flame only trusts someone who’s been tested.',win:'Ha! Look at it go! I’d forgotten how warm it was.',prize:{brasslantern:3},pay:400},
