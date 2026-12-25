@@ -51,3 +51,10 @@
 .trip{flex-wrap:wrap}.trip .g{flex:1 1 190px}.trip .two2{display:flex;gap:8px;margin-left:auto}
 @media(max-width:760px){.title .many .n,.title .many .j{width:calc(50% - 5px);padding:9px 16px}.title .many .n .face,.title .many .j .face{display:none}.tbtn.go small{font-size:13.5px}}
 @media(max-width:1180px) and (min-width:761px){.title .many .tbtn{min-height:80px;padding-right:24px}.title .many .n .face,.title .many .j .face{display:none}.title .many .n,.title .many .j{padding-left:22px}}
+
+/* travel power button wears the lead glim's colour */
+.abil{background:radial-gradient(circle at 50% 34%,color-mix(in srgb,var(--c,#8fe3ff) 62%,#4b3a7c),#231838 76%)}.abil::before{background:conic-gradient(var(--c,#8fe3ff) var(--e,100%),#ffffff1f 0)}.abil.use{background:radial-gradient(circle at 50% 34%,var(--c,#8fe3ff),var(--d,#231838) 82%);box-shadow:0 5px 0 #140c22,0 0 26px var(--c,#8fe3ff)}.abil.low{filter:saturate(.35) brightness(.8)}
+.abil::after{content:'';position:absolute;inset:-4px;border-radius:50%;border:4px solid var(--c,#8fe3ff);opacity:0;pointer-events:none}.abil.pow::after{animation:pow .6s ease-out}.abil.pow svg{animation:powi .5s ease-out}@keyframes pow{0%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.75)}}@keyframes powi{35%{transform:scale(1.45) rotate(-8deg)}}
+@media(prefers-reduced-motion:reduce){.abil.pow::after,.abil.pow svg{animation:none}}
+@media(max-width:560px){.abil{bottom:calc(112px + var(--sb));right:calc(14px + var(--sr))}}
+@media(max-width:560px){.tb{bottom:calc(116px + var(--sb))!important}}
