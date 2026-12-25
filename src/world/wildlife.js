@@ -32,6 +32,8 @@ export class Wildlife{
     this.on.set(w,k);return k; }
   undress(w,k){k.mats.forEach(m=>m.dispose());k.trail?.forEach(r=>{this.scene.remove(r.m);r.g.dispose();r.m.material.dispose();});this.on.delete(w);}
   speak(k,what,dur=1.7,gap=5){if(this.t-k.said<gap)return false;k.said=this.t;k.say.material.map=bubble(what);k.say.material.needsUpdate=true;k.sayT=0;k.sayD=dur;k.say.visible=true;return true;}
+  // a bubble over anyone's head
+  shout(obj,y,what,dur=1.1){const m=new THREE.Sprite(new THREE.SpriteMaterial({map:bubble(what),transparent:true,depthTest:false,depthWrite:false,fog:false}));m.renderOrder=6;m.position.set(0,y,0);obj.add(m);this.jobs.push({t:0,dur,fn:u=>{const q=Math.min(1,u*7);m.scale.setScalar(.95*Math.max(.001,(1+2.4*Math.pow(q-1,3)+1.4*Math.pow(q-1,2))*Math.min(1,(1-u)*7)));},done:()=>{m.removeFromParent();m.material.dispose();}});}
   // first moment: up from the grass, out of the water, down from a cloud
   arrive(w,k){ const p=w.c.obj.position,F=this.fx;if(w.zone==='sea'){k.leap=1;for(let i=0;i<14;i++){const a=i/14*TAU;F.add(p.x+C(a)*.4,.1,p.z+S(a)*.4,C(a)*1.7,3+Math.random()*2,S(a)*1.7,i%3?'#dffaff':'#8fe3ff',.18,.8,{g:10});}}else if(w.zone==='sky'){for(let i=0;i<18;i++){const a=i*2.4;F.add(p.x+C(a)*.8,p.y+S(i)*.5,p.z+S(a)*.8,C(a)*.9,.3,S(a)*.9,'#ffffff',.7,1.3,{k:2});}}else for(let i=0;i<20;i++){const a=i/20*TAU;F.add(p.x+C(a)*w.c.size,p.y+.1,p.z+S(a)*w.c.size,-S(a)*2,1.6+Math.random()*2,C(a)*2,[k.A,k.B,'#fff'][i%3],.17,.9,{k:1.4});} }
   // something only its Light can do

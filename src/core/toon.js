@@ -10,10 +10,21 @@ export function toonMat(o={}){ const m=new THREE.MeshToonMaterial({vertexColors:
 export const glowMat=()=>new THREE.MeshBasicMaterial({vertexColors:true,fog:true});
 export const outlineMat=(w=.022,c='#1b1426')=>{ const m=new THREE.MeshBasicMaterial({color:c,side:THREE.BackSide,fog:true}); m.onBeforeCompile=s=>{ s.vertexShader=s.vertexShader.replace('#include <begin_vertex>',`vec3 transformed=position+normal*${w.toFixed(4)};`);}; m.customProgramCacheKey=()=>'ol'+w; return m; };
 const E=new THREE.Euler(),Q=new THREE.Quaternion(),M4=new THREE.Matrix4();
+// Small parts do not need round-the-clock curves: swap in a coarser copy to suit the size it ends up.
+const lite=new Map();const coarse=(g,m)=>{const p=g.parameters,t=g.type;let l=lite.get(g);if(!l)lite.set(g,l={});if(l[m])return l[m];const k=m==='s';let r=g;
+  if(t==='SphereGeometry'&&p.widthSegments>12)r=new THREE.SphereGeometry(p.radius,k?8:12,k?5:8,p.phiStart,p.phiLength,p.thetaStart,p.thetaLength);
+  else if(t==='CapsuleGeometry'&&p.radialSegments>8)r=new THREE.CapsuleGeometry(p.radius,p.length,k?2:3,k?6:9);
+  else if(t==='TorusGeometry')r=new THREE.TorusGeometry(p.radius,p.tube,k?4:6,Math.max(5,Math.round((k?12:16)*p.arc/6.2832)),p.arc);
+  else if(t==='LatheGeometry')r=new THREE.LatheGeometry(p.points,k?6:9);
+  else if(t==='CylinderGeometry'&&p.radialSegments>12)r=new THREE.CylinderGeometry(p.radiusTop,p.radiusBottom,p.height,k?8:12);
+  return l[m]=r;};
+const fitted=(g,s)=>{const v=(Array.isArray(s)?[...s]:[s,s,s]).map(Math.abs).sort((a,b)=>b-a),r=v[1];return r<.05?coarse(g,'s'):r<.15?coarse(g,'m'):g;};
 // Sculpt gathers coloured primitives and merges them into one mesh per joint.
 const G={}; const prim=(k,f)=>G[k]||(G[k]=f());
 export const P={
   ball:()=>prim('ball',()=>new THREE.SphereGeometry(1,20,14)), low:()=>prim('low',()=>new THREE.IcosahedronGeometry(1,1)),
+  // coarse versions for small or repeated things
+  bit:()=>prim('bit',()=>new THREE.SphereGeometry(1,7,5)), stem:(l=1)=>prim('stem'+l,()=>new THREE.CapsuleGeometry(1,l,2,6)),
   gem:()=>prim('gem',()=>new THREE.OctahedronGeometry(1,0)), rock:()=>prim('rock',()=>new THREE.DodecahedronGeometry(1,0)),
   cyl:(t=1,b=1,n=14)=>prim(`c${t}|${b}|${n}`,()=>new THREE.CylinderGeometry(t,b,1,n)), cone:(n=14)=>prim('k'+n,()=>new THREE.ConeGeometry(1,1,n)),
   cap:(l=1)=>prim('cap'+l,()=>new THREE.CapsuleGeometry(1,l,6,14)), box:()=>prim('box',()=>new THREE.BoxGeometry(1,1,1)),
@@ -22,7 +33,7 @@ export const P={
 export class Sculpt{
   constructor(){this.a=[];this.g=[];}
   add(geo,color,p=[0,0,0],s=1,r=[0,0,0],o={}){
-    let g=geo.clone();if(o.fn){const a=g.attributes.position,v=new V3();for(let i=0;i<a.count;i++){v.fromBufferAttribute(a,i);o.fn(v);a.setXYZ(i,v.x,v.y,v.z);}g.computeVertexNormals();}if(g.index)g=g.toNonIndexed(); for(const k of Object.keys(g.attributes)) if(k!=='position'&&k!=='normal') g.deleteAttribute(k);
+    let g=(o.fn?geo:fitted(geo,s)).clone();if(o.fn){const a=g.attributes.position,v=new V3();for(let i=0;i<a.count;i++){v.fromBufferAttribute(a,i);o.fn(v);a.setXYZ(i,v.x,v.y,v.z);}g.computeVertexNormals();}if(g.index)g=g.toNonIndexed(); for(const k of Object.keys(g.attributes)) if(k!=='position'&&k!=='normal') g.deleteAttribute(k);
     const sc=Array.isArray(s)?new V3(...s):new V3(s,s,s);
     g.applyMatrix4(M4.compose(new V3(...p),Q.setFromEuler(E.set(...r)),sc));
     const n=g.attributes.position.count,c=new Float32Array(n*3),c1=col(color),c2=o.to?col(o.to):null,t=new THREE.Color();
@@ -37,4 +48,5 @@ export class Sculpt{
     if(this.g.length){const m=new THREE.Mesh(mergeGeometries(this.g),mats.glow);grp.add(m);} return grp; }
 }
 export const mats=(w)=>({toon:toonMat(),glow:glowMat(),outline:w===0?null:outlineMat(w)});
-export function disposeTree(o){o.traverse(m=>{if(m.isMesh){m.geometry.dispose();}});}
+// lets go of a scene's models on the graphics card; anything still in use is simply sent again
+export function disposeTree(o){o.traverse(m=>{if(m.isMesh||m.isPoints){m.geometry.dispose();if(m.isInstancedMesh)m.dispose();}});}

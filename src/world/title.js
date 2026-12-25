@@ -1,5 +1,5 @@
 // The opening scene: a hill at dusk, six beacons catching one by one, and lanterns let go into the sky.
-import * as THREE from 'three'; import {Human,SKINS,HAIR_COLORS} from '../models/human.js'; import {Creature} from '../models/creature.js'; import {SPECIES} from '../data/species.js'; import {Sculpt,P,mats} from '../core/toon.js'; import {BEACONS} from '../data/world.js'; import {lanternModel} from '../battle/scene.js';
+import * as THREE from 'three'; import {Human,SKINS,HAIR_COLORS} from '../models/human.js'; import {Creature} from '../models/creature.js'; import {SPECIES} from '../data/species.js'; import {Sculpt,P,mats,disposeTree} from '../core/toon.js'; import {BEACONS} from '../data/world.js'; import {lanternModel} from '../battle/scene.js';
 const V=(x,y,z)=>new THREE.Vector3(x,y,z),AT={x:9.2,z:87};
 export const LIGHT_AT=[1.1,1.9,2.5,3.1,3.6,4.1]; // seconds
 export function titleSet(scene,T,saved,fx){ const g=new THREE.Group(),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;scene.add(g);const y0=T.height(AT.x,AT.z);
@@ -17,4 +17,4 @@ export function titleSet(scene,T,saved,fx){ const g=new THREE.Group(),calm=match
     const rise=Math.max(0,q-2.2);for(let i=0;i<N;i++){const[x,z,o,k,p]=seed[i],life=(rise*1.35+o)%64,on=Math.min(1,Math.max(0,(rise-(i%30)*.09)*.6)),yy=y0-1+life*.85;M.position.set(x+Math.sin(t*.35+p)*1.7,yy,z);M.rotation.set(0,t*.2+p,Math.sin(t*.8+p)*.1);const s=k*on*Math.min(1,life/5)*Math.min(1,(64-life)/9);M.scale.setScalar(Math.max(.001,s));M.updateMatrix();sky.setMatrixAt(i,M.matrix);M.quaternion.copy(cam.quaternion);M.updateMatrix();halo.setMatrixAt(i,M.matrix);}sky.instanceMatrix.needsUpdate=halo.instanceMatrix.needsUpdate=true; },
     // where the camera sits; m is the pointer from -1 to 1
     shot(m,po){const u=calm?1:1-Math.pow(1-Math.min(1,t/5.5),3),s=Math.sin(t*.1)*.6;return po?{p:V(AT.x-.5+s*.4+m.x*.4,y0+2+(1-u)*2.4-m.y*.2,AT.z+8.6+(1-u)*4),l:V(AT.x+.5,y0+2.5+(1-u)*4,AT.z-14)}:{p:V(AT.x-3.6+s+m.x*.8,y0+1.9+(1-u)*3.4-m.y*.35,AT.z+8.2+(1-u)*5),l:V(AT.x-8.6+m.x*.6,y0+4.9+(1-u)*5,AT.z-16)};},
-    remove(){scene.remove(g);} }; }
+    remove(){scene.remove(g);disposeTree(g);} }; }

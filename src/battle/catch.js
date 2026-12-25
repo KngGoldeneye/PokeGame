@@ -1,5 +1,5 @@
 // Offering a lantern: the glim becomes light, climbs a spiral into the lamp, and three star-wicks decide whether it stays.
-import * as THREE from 'three'; import {Sculpt,P,mats} from '../core/toon.js'; import {SPECIES} from '../data/species.js'; import {TYPES} from '../data/types.js'; import {LANTERN_LOOK} from '../data/items.js'; import {displayName} from '../core/glim.js'; import {el,esc} from '../ui/dom.js'; import {play,playType,cry} from '../core/audio.js'; import {BIT,flourish} from './evolve.js'; import {lanternModel} from './scene.js'; import {NOISE} from './stages.js';
+import * as THREE from 'three'; import {Sculpt,P,mats,disposeTree} from '../core/toon.js'; import {SPECIES} from '../data/species.js'; import {TYPES} from '../data/types.js'; import {LANTERN_LOOK} from '../data/items.js'; import {displayName} from '../core/glim.js'; import {el,esc} from '../ui/dom.js'; import {play,playType,cry} from '../core/audio.js'; import {BIT,flourish} from './evolve.js'; import {lanternModel} from './scene.js'; import {NOISE} from './stages.js';
 const PI=Math.PI,TAU=PI*2,V=(x=0,y=0,z=0)=>new THREE.Vector3(x,y,z),cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ease=u=>u*u*(3-2*u),out3=u=>1-Math.pow(1-u,3),back=u=>1+2.4*Math.pow(u-1,3)+1.4*Math.pow(u-1,2);
 // what each lantern lets loose while it calls
 const CALL={lantern:[],brasslantern:['dawn'],starlantern:['dawn','shade'],mosslantern:['bloom'],shelllantern:['tide'],mothlantern:['shade'],stormlantern:['storm'],sunlantern:['dawn','ember'],crownlantern:['bloom','tide','shade','ember','frost','dawn']};
@@ -24,7 +24,7 @@ export async function offer(bs,e){
     wicks.forEach((k,i)=>{if(!k.w.visible)return;k.lit+=(k.on-k.lit)*Math.min(1,dt*9);face(k.w);if(!k.free)k.w.position.set(hang.x+Math.cos(front)*k.x,hang.y+.62+k.y+Math.sin(t*1.8+i)*.035,hang.z-Math.sin(front)*k.x);k.w.scale.setScalar(k.s*(1+k.lit*.28+Math.sin(t*6+i)*.03*k.lit));for(const m of k.m)m.color.set('#5b4a94').lerp(k.hot,k.lit);k.h.material.opacity=k.lit*.85;});};
   wicks.forEach((k,i)=>{k.s=.001;k.hot=new THREE.Color('#ffffff').lerp(new THREE.Color(L),.35);});bs.moving.push(tick);
   let hint=null;const hurry=()=>{bs.rush=3.5;hint?.remove();},key=q=>{if(q.code==='Space'||q.code==='Enter')hurry();};bs.wait(.55).then(()=>{if(!live)return;hint=el('<div class="evohint">Tap to hurry</div>');addEventListener('pointerdown',hurry);addEventListener('keydown',key);});
-  const finish=()=>{live=false;bs.rush=1;hint?.remove();removeEventListener('pointerdown',hurry);removeEventListener('keydown',key);const i=bs.moving.indexOf(tick);if(i>=0)bs.moving.splice(i,1);st.remove(mine);kill.forEach(k=>k.dispose());};
+  const finish=()=>{live=false;bs.rush=1;hint?.remove();removeEventListener('pointerdown',hurry);removeEventListener('keydown',key);const i=bs.moving.indexOf(tick);if(i>=0)bs.moving.splice(i,1);st.remove(mine);disposeTree(mine);kill.forEach(k=>k.dispose());};
   const D=Math.max(4.4,top*2.05),mate=bs.slots[0]?.obj,mateOn=mate?.visible;
   try{
     // 1. the lantern arrives and opens a pool of light
