@@ -46,3 +46,8 @@
 
 @media(min-width:761px){.title h1{font-size:min(10.4vw,21vh,168px)}.logo{bottom:calc(196px + var(--sb))}}
 @media(max-width:760px){.logo,.title:not(:has(.c)) .logo{top:calc(34px + var(--st));bottom:auto}.logo p{margin-left:.1em}.title::before{background:linear-gradient(#160d26d9,#160d2666 30%,#0000 46%,#0000 66%,#160d26d9)}}
+
+/* journeys */
+.trip{flex-wrap:wrap}.trip .g{flex:1 1 190px}.trip .two2{display:flex;gap:8px;margin-left:auto}
+@media(max-width:760px){.title .many .n,.title .many .j{width:calc(50% - 5px);padding:9px 16px}.title .many .n .face,.title .many .j .face{display:none}.tbtn.go small{font-size:13.5px}}
+@media(max-width:1180px) and (min-width:761px){.title .many .tbtn{min-height:80px;padding-right:24px}.title .many .n .face,.title .many .j .face{display:none}.title .many .n,.title .many .j{padding-left:22px}}
