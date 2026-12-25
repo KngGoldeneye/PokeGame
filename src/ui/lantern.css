@@ -33,3 +33,11 @@
 .versus{position:absolute;left:0;bottom:9%;z-index:4;pointer-events:none!important;padding:20px 12vw 24px 5vw;background:linear-gradient(90deg,var(--ink) 62%,#2a1d3d00);clip-path:polygon(0 14%,100% 0,88% 100%,0 100%);border-left:14px solid var(--c);animation:vs .5s cubic-bezier(.2,.9,.3,1.1) both;transition:transform .4s,opacity .4s;max-width:100vw}
 .versus.out{transform:translateX(-40vw);opacity:0}.versus h2{font-size:clamp(38px,8.4vw,104px);color:var(--c);letter-spacing:-.02em;text-shadow:0 0 34px color-mix(in srgb,var(--c) 55%,transparent)}.versus p{margin:6px 0 0;color:#fff;font-weight:750;font-size:clamp(17px,2.3vw,26px)}@keyframes vs{from{transform:translateX(-100%)}}
 @media(max-width:760px){.versus{right:0;padding-right:14vw}.versus h2{font-size:clamp(46px,15vw,72px)}.versus p{font-size:19px}}
+
+/* growing up */
+.evohint{position:absolute;right:calc(22px + var(--sr));bottom:calc(20px + var(--sb));color:#fff;font-weight:650;font-size:15px;opacity:.75;pointer-events:none!important;text-shadow:0 1px 6px #0009;animation:up .5s 1s both}
+.evocard{position:absolute;left:0;right:0;top:calc(7vh + var(--st));text-align:center;pointer-events:none!important;z-index:4;transition:opacity .35s,transform .35s}.evocard.out{opacity:0;transform:translateY(-20px)}
+.evocard small,.evocard p{display:block;margin:0;color:#fff;font-weight:750;font-size:clamp(17px,2.2vw,25px);text-shadow:0 2px 0 var(--ink),0 0 14px #000a}.evocard small{animation:up .4s .1s both}.evocard p{animation:up .4s .55s both}
+.evocard h2{margin:.04em 0 .1em;font:400 clamp(46px,min(11vw,17vh),132px)/1 Caprasimo;letter-spacing:-.02em;color:#fff;-webkit-text-stroke:clamp(7px,1vw,14px) var(--ink);paint-order:stroke fill;text-shadow:0 .05em 0 var(--ink),0 0 .45em var(--c);animation:evon .7s .15s cubic-bezier(.2,1.5,.4,1) both}@keyframes evon{from{opacity:0;transform:scale(.4)}}
+@media(prefers-reduced-motion:reduce){.evocard *,.evohint{animation:none!important}}
+@media(min-width:761px){.evocard{right:auto;left:calc(5vw + var(--sl));top:24vh;text-align:left}.evocard h2{font-size:clamp(46px,min(8vw,17vh),116px)}}
