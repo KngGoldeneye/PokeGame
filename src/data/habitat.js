@@ -1,0 +1,3 @@
+// Glims of the open water and the high air, by region. Weights work like REGIONS.spawn.
+export const SEA=[{pollywisp:4,finnow:2,skiffle:.3},{pollywisp:3,bogglet:2,lanterneel:.6},{finnow:4,jellume:3,pollywisp:1,marlance:.5},{lanterneel:3,bogglet:3,jellume:1,medusolace:.4},{marlance:2,lanterneel:3,squallow:.4,bastillobster:.5},{medusolace:2,lanterneel:2,marlance:2,maelutra:.25},null];
+export const SKY=[{larklet:5,bramblewing:.6,solark:.4},{gloamlet:3,bramblewing:3,larklet:2},{solark:3,larklet:3,bramblewing:1},{gloamlet:2,noctreign:2,bramblewing:2},{sootmoth:4,solark:1.5,pyralume:.6},{rimewyrm:1.5,pyralume:1.5,solark:1},{noctreign:3,rimewyrm:.8,pyralume:.8}];

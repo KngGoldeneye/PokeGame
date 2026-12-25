@@ -78,6 +78,8 @@ export class Human{
     if(j.halo){j.halo.rotation.y=t*.7;j.halo.position.y=S(t*1.3)*.06;} if(j.hairb2)rr(j.hairb2,.12+.6*mv+S(t*3)*.07,0,S(t*2.1)*.09);
     this.blink-=dt;if(j.eyes){j.eyes.material.map=j.eyes.userData.T[this.blink<.11?1:0];if(this.blink<0)this.blink=2+Math.random()*4;}
     if(this.air){rr(j.legR,-.7);rr(j.legL,.25);rr(j.shinR,1);rr(j.shinL,.6);rr(j.armR,-.5,0,.9);rr(j.armL,-.5,0,-.9);}
+    this.root.rotation.x+=((this.swim?(v>.5?1.2:.35):0)-this.root.rotation.x)*Math.min(1,dt*7);this.root.position.y=this.root.rotation.x*.42;
+    if(this.swim){const q=t*(v>.5?5.2:2.6);rr(j.armR,-2.3+S(q)*1.1,0,.35);rr(j.armL,-2.3-S(q)*1.1,0,-.35);rr(j.foreR,-.3);rr(j.foreL,-.3);rr(j.legR,S(q*1.6)*.42);rr(j.legL,-S(q*1.6)*.42);rr(j.shinR,.25);rr(j.shinL,.25);rr(j.head,v>.5?-1:-.2);if(j.cape)rr(j.cape,.1);}
     if(this.sit){rr(j.legR,-1.25,0,.38);rr(j.legL,-1.25,0,-.38);rr(j.shinR,1.1);rr(j.shinL,1.1);rr(j.armR,-.75+S(t*3)*.05,0,.1);rr(j.armL,-.75-S(t*3)*.05,0,-.1);rr(j.foreR,-.5);rr(j.foreL,-.5);rr(j.hips,.1);if(this.cfg&&j.cape)rr(j.cape,.75+S(t*6)*.1);}
     if(this.act==='wave'&&this.cfg.gear){rr(j.armL,0,0,-2.5-S(t*9)*.25);rr(j.foreL,0,0,-.3-S(t*9)*.35);if(this.at>1.8)this.act=null;}
     else if(this.act==='wave'){rr(j.armR,0,0,2.5+S(t*9)*.25);rr(j.foreR,0,0,.3+S(t*9)*.35);if(this.at>1.8)this.act=null;}
