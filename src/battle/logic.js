@@ -1,7 +1,7 @@
 // Pure battle rules. Every call returns a list of events that the scene plays back.
 import {MOVES,STATUS} from '../data/moves.js';
 import {SPECIES} from '../data/species.js';
-import {ITEMS} from '../data/items.js';
+import {ITEMS,lanternPower} from '../data/items.js';
 import {effectiveness} from '../data/types.js';
 import {stat,displayName,clamp,MAX_GLOW,irnd} from '../core/glim.js';
 
@@ -143,6 +143,6 @@ export class Battle{
   nextFoe(){ const t=this.sides[1].team; let c=t.map((g,i)=>i).filter(i=>t[i].hp>0); return c[0]; }
   forceSwitch(i){ const ev=[]; this.sides[0].i=i; ev.push({t:'send',s:0,g:this.glim(0)}); this.enter(0,ev); return ev; }
   catchChance(id,aim=1){ const g=this.glim(1),s=SPECIES[g.id],r=g.hp/stat(g,'hp');
-    return clamp(s.catch*(1.25-r*1.0)*ITEMS[id].mult*aim*(g.status==='drowse'?1.6:g.status?1.3:1),.01,1); }
+    return clamp(s.catch*(1.25-r*1.0)*lanternPower(id,s.types,this.night)*aim*(g.status==='drowse'?1.6:g.status?1.3:1),.01,1); }
   xpValue(g){ const b=SPECIES[g.id].base; const sum=Object.values(b).reduce((a,c)=>a+c,0); return Math.round((sum/300)*(g.level*7+8)*(this.wild?1:1.35)); }
 }

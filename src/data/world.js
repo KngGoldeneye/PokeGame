@@ -1,10 +1,10 @@
 // Orrowmere: seven regions, six dark beacons and one spire.
 export const REGIONS=[
  {id:'meadow',name:'Dewmeadow',a:[0,115],g:'#86c05a',g2:'#a9d06a',cliff:'#a58f6c',fog:'#cfe6df',lv:[2,6],spawn:{larklet:4,thimbug:4,pollywisp:2,dandebun:2,gloamlet:1},bg:'#ffd27a',tune:0},
- {id:'thicket',name:'Whisperwood',a:[-130,80],g:'#4f8f55',g2:'#6fa35a',cliff:'#6d6457',fog:'#a9cfbd',lv:[9,13],spawn:{capling:4,spindlet:4,gloamlet:3,thimbug:1,bramblewing:.5,dandebun:1},bg:'#9be07f',tune:1},
- {id:'coast',name:'Saltglass Coast',a:[130,80],g:'#e3d199',g2:'#c9cf83',cliff:'#c9a274',fog:'#cdeaf2',lv:[15,19],spawn:{pinchpot:4,finnow:4,jellume:3,pollywisp:1,solark:.4},bg:'#7fdcff',tune:2},
+ {id:'thicket',name:'Whisperwood',a:[-130,80],g:'#4f8f55',g2:'#6fa35a',cliff:'#6d6457',fog:'#a9cfbd',lv:[9,13],spawn:{fernip:.35,capling:4,spindlet:4,gloamlet:3,thimbug:1,bramblewing:.5,dandebun:1},bg:'#9be07f',tune:1},
+ {id:'coast',name:'Saltglass Coast',a:[130,80],g:'#e3d199',g2:'#c9cf83',cliff:'#c9a274',fog:'#cdeaf2',lv:[15,19],spawn:{skiffle:.35,pinchpot:4,finnow:4,jellume:3,pollywisp:1,solark:.4},bg:'#7fdcff',tune:2},
  {id:'fen',name:'Lullaby Fen',a:[-135,-50],g:'#6f8a5a',g2:'#8a8f5c',cliff:'#5d5a4d',fog:'#b3c2bd',lv:[21,25],spawn:{bogglet:4,slitherose:4,sandglum:3,lanterneel:1,noctreign:.5},bg:'#c7a5ff',tune:3},
- {id:'cinder',name:'Cinder Reach',a:[135,-50],g:'#7a5a52',g2:'#94685a',cliff:'#4a3c40',fog:'#e2b79e',lv:[27,31],spawn:{kilncub:4,smeltle:4,sootmoth:4,hourlorn:.6},bg:'#ff9d5c',tune:4},
+ {id:'cinder',name:'Cinder Reach',a:[135,-50],g:'#7a5a52',g2:'#94685a',cliff:'#4a3c40',fog:'#e2b79e',lv:[27,31],spawn:{nubmole:.35,kilncub:4,smeltle:4,sootmoth:4,hourlorn:.6},bg:'#ff9d5c',tune:4},
  {id:'frost',name:'Frostcrown',a:[0,-150],g:'#eef5fb',g2:'#d5e6f2',cliff:'#8fa3b8',fog:'#dcecf6',lv:[33,37],spawn:{fawnfrost:4,shardling:4,rimewyrm:.8,pyralume:.5},bg:'#a8ecff',tune:5},
  {id:'hollow',name:'The Hollow',a:[0,-20],g:'#6b6187',g2:'#7d7299',cliff:'#3f3757',fog:'#8f86b0',lv:[38,42],spawn:{nullkin:5,noctreign:1,hourlorn:1,umbrarch:.6},bg:'#b9a2ff',tune:6},
 ];

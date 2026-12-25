@@ -1,0 +1,5 @@
+import test from 'node:test'; import assert from 'node:assert/strict';
+import {ITEMS,LANTERNS,LANTERN_LOOK,lanternPower} from '../src/data/items.js'; import {REGIONS} from '../src/data/world.js'; import {SPECIES,SPECIES_LIST} from '../src/data/species.js';
+test('nine lanterns, each with a look; general ones get better as they cost more',()=>{assert.equal(LANTERNS.length,9);for(const k of LANTERNS)assert.ok(LANTERN_LOOK[k]&&ITEMS[k].price&&ITEMS[k].desc);const g=LANTERNS.filter(k=>!ITEMS[k].best).map(k=>ITEMS[k].mult);assert.deepEqual(g,[...g].sort((a,b)=>a-b));});
+test('specialists shine only where they should',()=>{assert.equal(lanternPower('shelllantern',['tide'],false),2.9);assert.equal(lanternPower('shelllantern',['ember'],true),1.4);assert.equal(lanternPower('mothlantern',['ember'],true),3.1);assert.equal(lanternPower('mothlantern',['ember'],false),1.5);});
+test('every glim can be found, grown or met after the story',()=>{const ok=new Set(REGIONS.flatMap(r=>Object.keys(r.spawn)));for(let i=0;i<3;i++)for(const s of SPECIES_LIST)if(ok.has(s.id)&&s.evolve)ok.add(s.evolve[0]);for(const s of SPECIES_LIST)assert.ok(ok.has(s.id)||s.legend,s.id);});

@@ -27,3 +27,5 @@
 @media(max-width:760px){.cmd.busy{height:86px}}
 .tabs .x{position:sticky;right:0;background:#170e27!important;box-shadow:-14px 0 14px #170e27;color:#fff!important}
 @media(min-width:761px) and (max-width:1010px){.tabs button{padding-inline:11px;gap:6px}}
+.row.shut{opacity:.55;border-style:dashed}.row.shut img{filter:brightness(.25)}
+@media(max-width:760px){.row:has(.btn){flex-wrap:wrap;justify-content:flex-end;padding-bottom:11px}.row:has(.btn) .g{flex:1 1 calc(100% - 62px)}.row .btn{min-height:44px;padding:6px 20px}}
