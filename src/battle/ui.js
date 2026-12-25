@@ -17,7 +17,7 @@ export async function runBattle({state:S,bs,party,foes,wild,foeName='',smart,bal
         if(ask&&e===ev.at(-1)){ if(ask==='strike'){score=auto?.45:await strike(bs,e.m);praise(1,score);await bs.move(e.s,e.m);} else{const b0=auto?Promise.resolve(.5):guard(bs,e.m);[score]=await Promise.all([b0,bs.move(e.s,e.m)]);if(!auto)praise(0,score,true);} }
         else await bs.move(e.s,e.m);break;
       case'miss':pop(1-e.s,'Miss','#dcd3ea',1);await msg('It misses!',650);break;
-      case'hit':g._hp=e.hp;bs.hit(e);card(e.s);pop(e.s,e.d,e.crit?'#ffc93c':'#fff');if(e.crit)pop(e.s,'Critical!','#ffc93c',1);await bs.wait(e.multi?.2:.35);if(!e.multi){if(e.eff>1.1)await msg('It shines through! Super effective.',700);else if(e.eff<.9)await msg('It barely lands…',600);}break;
+      case'hit':g._hp=e.hp;if(e.s&&bs.boss&&foes.length===1){const r=1-e.hp/stat(g,'hp'),was=bs.heatTo;bs.heatTo=Math.max(was,Math.min(1,r*1.25));if(was<.55&&bs.heatTo>=.55&&e.hp>0)bs.stir(bs.heatTo,true);}bs.hit(e);card(e.s);pop(e.s,e.d,e.crit?'#ffc93c':'#fff');if(e.crit)pop(e.s,'Critical!','#ffc93c',1);await bs.wait(e.multi?.2:.35);if(!e.multi){if(e.eff>1.1)await msg('It shines through! Super effective.',700);else if(e.eff<.9)await msg('It barely lands…',600);}break;
       case'dazzle':g._gl=e.v;card(e.s);pop(e.s,'−1 Glow','#ffc93c',1);await bs.wait(.3);break;
       case'glow':g._gl=e.v;card(e.s);if(!e.quiet)await bs.wait(.25);break;
       case'heal':g._hp=e.hp;card(e.s);if(e.d>0){play('heal');pop(e.s,'+'+e.d,'#8ff0c4');await bs.wait(.4);}break;
@@ -28,7 +28,7 @@ export async function runBattle({state:S,bs,party,foes,wild,foeName='',smart,bal
       case'cure':for(const s of[0,1])if(show[s]===e.g){show[s]._st=null;if(bs.slots[s])bs.slots[s].sleep=false;card(s);if(e.was==='drowse')await msg(`${nm(s)} wakes up!`,700);}break;
       case'recall':msg(`Come back, ${displayName(e.g)}!`,0);await bs.recall(e.s);break;
       case'send':if(bs.slots[e.s])await bs.recall(e.s);show[e.s]=null;msg(e.s?`${foeName} sends out ${displayName(e.g)}!`:`Go, ${displayName(e.g)}!`,0);await bs.send(e.s,e.g);sync(e.s);if(e.s)see(e.g);break;
-      case'faint':msg(`${nm(e.s)} ${e.s&&wild?'is worn out!':'fades out!'}`,0);await bs.faint(e.s);await bs.wait(.3);show[e.s]=null;card(e.s);break;
+      case'faint':msg(`${nm(e.s)} ${e.s&&wild?'is worn out!':'fades out!'}`,0);await bs.faint(e.s);await bs.wait(.3);show[e.s]=null;card(e.s);if(e.s&&bs.boss){const n=foes.filter(x=>x.hp>0).length,f=foes.length>1?(foes.length-n)/(foes.length-1):0;if(n){bs.stir(Math.min(1,f),n===1);if(n===1)await msg(`${foeName} is down to one. The whole place is shaking!`,1300);}}break;
       case'xp':await xp(e.g);break;
       case'flee':if(e.ok){play('back');await msg('You slip away safely.');}else await msg(e.snared?'The roots won’t let go!':'No way out!');break;
       case'lantern':{msg(`You hold out a ${ITEMS[e.id].name}…`,0);const c1=root.querySelector('.f1');c1.style.visibility='hidden';if(aimed)e.from=aimed;aimed=null;await bs.lantern(e);if(!e.ok){card(1);await msg(['It wasn’t interested.','It nearly settled!','So close! It almost stayed.'][Math.min(2,e.sways)]);}break;} }

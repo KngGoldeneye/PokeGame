@@ -30,3 +30,4 @@
 .row.shut{opacity:.55;border-style:dashed}.row.shut img{filter:brightness(.25)}
 @media(max-width:760px){.row:has(.btn){flex-wrap:wrap;justify-content:flex-end;padding-bottom:11px}.row:has(.btn) .g{flex:1 1 calc(100% - 62px)}.row .btn{min-height:44px;padding:6px 20px}}
 .abil.air::before{background:conic-gradient(#ffcb52 var(--e,100%),#ffffff1f 0)}
+@media(max-width:760px){.sides:not(:has(.lan)){grid-template-rows:38px 1fr}}

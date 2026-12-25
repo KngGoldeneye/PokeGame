@@ -1,9 +1,9 @@
 // Battle stages: seven lands, the seabed and the high air. Each builder fills bs.stage and may push movers.
 import * as THREE from 'three'; import {Sculpt,P,mats,mix} from '../core/toon.js'; import {REGIONS} from '../data/world.js';
 const PI=Math.PI,G={glow:true},gold='#e9b44c',TAU=PI*2;
-const add=(bs,s,o=.025)=>{const g=s.build(mats(o));g.traverse(m=>{if(m.isMesh){m.receiveShadow=o>0;m.castShadow=o>0;}});bs.stage.add(g);return g;};
-const soft=(c,o)=>new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:o,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide,fog:false});
-const NOISE='float h(vec2 p){return fract(sin(dot(p,vec2(12.98,78.23)))*43758.5);}float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}';
+export const add=(bs,s,o=.025)=>{const g=s.build(mats(o));g.traverse(m=>{if(m.isMesh){m.receiveShadow=o>0;m.castShadow=o>0;}});bs.stage.add(g);return g;};
+export const soft=(c,o)=>new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:o,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide,fog:false});
+export const NOISE='float h(vec2 p){return fract(sin(dot(p,vec2(12.98,78.23)))*43758.5);}float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}';
 // glowing floor drawn in a shader. kind 0 rings and runes, 1 cracks, 2 caustic light
 export function floor(bs,c1,c2,kind,R=8.2,y=.02){ const m=new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,uniforms:{t:{value:0},a:{value:new THREE.Color(c1)},b:{value:new THREE.Color(c2)},k:{value:kind}},vertexShader:'varying vec2 u;void main(){u=uv*2.-1.;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'uniform float t,k;uniform vec3 a,b;varying vec2 u;'+NOISE+`
   float ln(float d,float w){return smoothstep(w,0.,abs(d));}
@@ -12,11 +12,11 @@ export function floor(bs,c1,c2,kind,R=8.2,y=.02){ const m=new THREE.ShaderMateri
    else if(k<1.5){vec2 p=u*4.5;float e=1.;for(int i=0;i<3;i++){float f=float(i);e=min(e,abs(n(p*(1.+f*.7)+f*9.)-.5)*(1.6+f*1.2));}v=smoothstep(.075,0.,e)*(.75+.35*sin(t*2.+n(p)*9.))+smoothstep(.2,0.,e)*.2;v*=smoothstep(1.,.7,r);}
    else{vec2 p=u*9.;float e=0.;for(int i=0;i<3;i++){float f=float(i)+1.;p+=vec2(sin(p.y*1.1+t*.7*f),cos(p.x*1.3-t*.6*f))*.5;e+=1./(1.+22.*abs(sin(p.x*.9+f)*cos(p.y*.9-f)));}v=pow(e*.42,2.6)*.8*smoothstep(1.,.35,r);}
    gl_FragColor=vec4(mix(a,b,r)*v,1.);}`});const p=new THREE.Mesh(new THREE.CircleGeometry(R,72),m);p.rotation.x=-PI/2;p.position.y=y;p.renderOrder=1;bs.stage.add(p);bs.moving.push(t=>{m.uniforms.t.value=t;});return p; }
-const shafts=(bs,c,n,o=.1,H=20)=>{for(let i=0;i<n;i++){const g=new THREE.CylinderGeometry(.5,1.7+i%3*.5,H,14,1,true),m=soft(c,o),p=new THREE.Mesh(g,m);p.position.set((i-(n-1)/2)*5.2+Math.sin(i*7)*1.5,H/2-1.5,-8-(i*5)%11);p.rotation.z=.24;bs.stage.add(p);bs.moving.push(t=>{m.opacity=o*(.65+.35*Math.sin(t*.7+i*1.9));});}};
+export const shafts=(bs,c,n,o=.1,H=20)=>{for(let i=0;i<n;i++){const g=new THREE.CylinderGeometry(.5,1.7+i%3*.5,H,14,1,true),m=soft(c,o),p=new THREE.Mesh(g,m);p.position.set((i-(n-1)/2)*5.2+Math.sin(i*7)*1.5,H/2-1.5,-8-(i*5)%11);p.rotation.z=.24;bs.stage.add(p);bs.moving.push(t=>{m.opacity=o*(.65+.35*Math.sin(t*.7+i*1.9));});}};
 // steady drift of motes: [colour, size, fall speed, area height, rate]
-const air=(bs,c,size,vy,rate,top=7)=>{let last=0;bs.moving.push((t,dt)=>{if(Math.random()<dt*rate){const x=(Math.random()-.5)*20,z=-13+Math.random()*17,y=vy<0?top:Math.random()*1.5;bs.fx.add(x,y,z,(Math.random()-.5)*.9,vy*(.7+Math.random()*.6),(Math.random()-.5)*.5,c[Math.random()*c.length|0],size*(.6+Math.random()*.8),Math.abs(top/vy)*.8,{k:0});}});};
+export const air=(bs,c,size,vy,rate,top=7)=>{let last=0;bs.moving.push((t,dt)=>{if(Math.random()<dt*rate){const x=(Math.random()-.5)*20,z=-13+Math.random()*17,y=vy<0?top:Math.random()*1.5;bs.fx.add(x,y,z,(Math.random()-.5)*.9,vy*(.7+Math.random()*.6),(Math.random()-.5)*.5,c[Math.random()*c.length|0],size*(.6+Math.random()*.8),Math.abs(top/vy)*.8,{k:0});}});};
 const sway=(bs,g,a,sp,i=0)=>bs.moving.push(t=>{g.rotation.z=Math.sin(t*sp+i)*a;});
-const pillar=(s,x,z,h,c,to,broken,r=.62)=>{s.add(P.box(),mix(c,'#000000',.15),[x,.2,z],[r*2.7,.4,r*2.7]).add(P.cyl(.88,1,14),c,[x,h/2+.3,z],[r,h,r],[0,0,0],{to});for(let i=0;i<3;i++)s.add(P.tor(.08),mix(c,'#ffffff',.25),[x,.55+i*(h/3),z],r*1.03,[PI/2,0,0]);if(broken)s.add(P.rock(),c,[x+.1,h+.4,z],[r*.95,r*.5,r*.95],[.3,x,0],{to}).add(P.cyl(1,1,14),c,[x+r*2.4,.45,z+1],[r*.9,1.7,r*.9],[PI/2,0,.6+x]);else s.add(P.cyl(1.25,1,14),mix(c,'#ffffff',.2),[x,h+.45,z],[r*1.2,.35,r*1.2]).add(P.box(),mix(c,'#ffffff',.2),[x,h+.75,z],[r*2.9,.3,r*2.9]);};
+export const pillar=(s,x,z,h,c,to,broken,r=.62)=>{s.add(P.box(),mix(c,'#000000',.15),[x,.2,z],[r*2.7,.4,r*2.7]).add(P.cyl(.88,1,14),c,[x,h/2+.3,z],[r,h,r],[0,0,0],{to});for(let i=0;i<3;i++)s.add(P.tor(.08),mix(c,'#ffffff',.25),[x,.55+i*(h/3),z],r*1.03,[PI/2,0,0]);if(broken)s.add(P.rock(),c,[x+.1,h+.4,z],[r*.95,r*.5,r*.95],[.3,x,0],{to}).add(P.cyl(1,1,14),c,[x+r*2.4,.45,z+1],[r*.9,1.7,r*.9],[PI/2,0,.6+x]);else s.add(P.cyl(1.25,1,14),mix(c,'#ffffff',.2),[x,h+.45,z],[r*1.2,.35,r*1.2]).add(P.box(),mix(c,'#ffffff',.2),[x,h+.75,z],[r*2.9,.3,r*2.9]);};
 
 const LAND=[
  bs=>{ // meadow: standing stones, a great blossom and a turning mill
