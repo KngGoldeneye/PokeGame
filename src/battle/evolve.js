@@ -4,7 +4,7 @@ const PI=Math.PI,TAU=PI*2,V=(x=0,y=0,z=0)=>new THREE.Vector3(x,y,z),cl=(x,a=0,b=
 const END='\n#include <colorspace_fragment>\n}';
 const shader=(uniforms,frag,o={})=>new THREE.ShaderMaterial({transparent:true,depthWrite:false,side:THREE.DoubleSide,uniforms,vertexShader:'varying vec2 u;varying vec3 q;void main(){u=uv;q=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec2 u;varying vec3 q;'+NOISE+frag.trim().slice(0,-1)+END,...o});
 // what circles the lantern, one design per Light
-const BIT={
+export const BIT={
  ember:(s,a,b)=>s.add(P.drop(),a,[0,0,0],[.2,.42,.2],[0,0,0],{glow:true}).add(P.drop(),'#fff0b0',[0,-.05,.06],[.1,.22,.14],[0,0,0],{glow:true}),
  tide:(s,a,b)=>s.add(P.drop(),a,[0,.05,0],[.2,.4,.2],[0,0,0],{to:'#dffaff'}).add(P.ball(),'#ffffff',[-.06,-.05,.15],.05,[0,0,0],{glow:true}),
  bloom:(s,a,b)=>{for(let i=0;i<5;i++){const t=i/5*TAU;s.add(P.ball(),i%2?'#ffb3cf':'#ff86a5',[Math.cos(t)*.17,Math.sin(t)*.17,0],[.13,.13,.05]);}s.add(P.ball(),'#ffd75e',[0,0,.04],.09,[0,0,0],{glow:true}).add(P.drop(),a,[.2,-.24,-.03],[.1,.24,.03],[0,0,-.8]);},
@@ -74,7 +74,7 @@ export async function transform(bs,g,to,grow){
     return{learned,done(){card?.classList.add('out');const k=card;setTimeout(()=>k?.remove(),400);bs.shot='wide';bs.ev=null;}};
   }finally{live=false;bs.rush=1;removeEventListener('pointerdown',hurry);removeEventListener('keydown',key);hint.remove();const i=bs.moving.indexOf(tick);if(i>=0)bs.moving.splice(i,1);st.remove(mine);kill.forEach(k=>k.dispose());others.forEach((o,j)=>o.visible=was[j]);bs.sky.dome.visible=dome;bs.mood=mood;bs.scene.background=bg;const s=bs.slots[0];if(s){s.obj.position.copy(home);s.obj.scale.setScalar(1);}} }
 // each Light celebrates in its own way
-function flourish(bs,types,h,R,final){ const F=bs.fx,n=final?12:8,see=PI-.28,near=a=>Math.cos(a)*Math.sin(see)+Math.sin(a)*Math.cos(see)>.35;types.forEach((t,k)=>{const T=TYPES[t],q=R*(1.7+k*.75)+.4,at=f=>{for(let i=0;i<n;i++){const a=(i+k*.5)/n*TAU;f(h.x+Math.cos(a)*q,h.z+Math.sin(a)*q,a,i);}};
+export function flourish(bs,types,h,R,final,see=PI-.28){ const F=bs.fx,n=final?12:8,near=a=>Math.cos(a)*Math.sin(see)+Math.sin(a)*Math.cos(see)>.35;types.forEach((t,k)=>{const T=TYPES[t],q=R*(1.7+k*.75)+.4,at=f=>{for(let i=0;i<n;i++){const a=(i+k*.5)/n*TAU;f(h.x+Math.cos(a)*q,h.z+Math.sin(a)*q,a,i);}};
   if(t==='ember')at((x,z,a,i)=>bs.wait(i*.03).then(()=>{for(let j=0;j<9;j++)F.add(x,.1,z,(Math.random()-.5),3+Math.random()*5,(Math.random()-.5),j%3?T.color:'#ffe08a',.36,.9);}));
   else if(t==='tide')at((x,z,a)=>{for(let j=0;j<10;j++)F.add(x,.1,z,Math.cos(a)*1.4+(Math.random()-.5),5+Math.random()*3,Math.sin(a)*1.4+(Math.random()-.5),j%3?T.color:'#ffffff',.26,1.3,{g:9});});
   else if(t==='bloom')for(let j=0;j<90;j++){const a=Math.random()*TAU,v=1+Math.random()*4;F.add(h.x,1,h.z,Math.cos(a)*v,3+Math.random()*4,Math.sin(a)*v,['#ff86a5','#ffd0e0',T.color,'#ffe08a'][j%4],.24,2.2,{g:2.6,k:1.2});}

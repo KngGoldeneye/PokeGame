@@ -41,3 +41,5 @@
 .evocard h2{margin:.04em 0 .1em;font:400 clamp(46px,min(11vw,17vh),132px)/1 Caprasimo;letter-spacing:-.02em;color:#fff;-webkit-text-stroke:clamp(7px,1vw,14px) var(--ink);paint-order:stroke fill;text-shadow:0 .05em 0 var(--ink),0 0 .45em var(--c);animation:evon .7s .15s cubic-bezier(.2,1.5,.4,1) both}@keyframes evon{from{opacity:0;transform:scale(.4)}}
 @media(prefers-reduced-motion:reduce){.evocard *,.evohint{animation:none!important}}
 @media(min-width:761px){.evocard{right:auto;left:calc(5vw + var(--sl));top:24vh;text-align:left}.evocard h2{font-size:clamp(46px,min(8vw,17vh),116px)}}
+.catching .fcard{opacity:0!important;pointer-events:none}.gotcha h2{color:#fff3cf}@media(min-width:761px){.gotcha{top:15vh}}
+.cmd{transition:opacity .25s}.catching .cmd:has(.msg:empty){opacity:0}
