@@ -1,0 +1,5 @@
+import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs'; import path from 'node:path';
+import {SONGS,compose,BOSS_SONG,pitch} from '../src/core/score.js'; import {S} from '../src/core/audio.js';
+const files=d=>fs.readdirSync(d,{withFileTypes:true}).flatMap(f=>f.isDirectory()?files(path.join(d,f.name)):f.name.endsWith('.js')?[path.join(d,f.name)]:[]);
+test('every piece is complete, playable and unlike the others',()=>{const seen=new Set();SONGS.forEach((g,i)=>{const c=compose(i);assert.equal(c.length,16);const k=JSON.stringify(c);assert.ok(!seen.has(k));seen.add(k);for(const[p,l,d]of c.flat()){assert.ok(p>=0&&p<16&&l>0&&p+l<=16);const m=pitch(g,d);assert.ok(m>40&&m<90);}});for(const k in BOSS_SONG)assert.ok(SONGS[BOSS_SONG[k]].fight);assert.equal(new Set(Object.values(BOSS_SONG)).size,9);});
+test('every sound the game asks for exists',()=>{const own=new Set(['cheer']);for(const f of files('src'))for(const m of fs.readFileSync(f,'utf8').matchAll(/(?<![.\w])play\('([a-zA-Z0-9_]+)'\)/g))assert.ok(S[m[1]],f+' '+m[1]);});
