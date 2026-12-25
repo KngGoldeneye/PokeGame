@@ -56,21 +56,25 @@ export class Battle{
     return {k:'move',id:best[1]};
   }
   // ---- turn. a = {k:'move',id}|{k:'brace'}|{k:'switch',i}|{k:'item',id,target}|{k:'lantern',id,aim}|{k:'flee'}
-  run(a){
+  // plays a turn straight through; q gives the skill scores (0..1) for {strike,guard}
+  run(a,q={}){ const g=this.play(a),out=[]; let r=g.next(); while(!r.done){out.push(...r.value.ev); r=g.next(q[r.value.ask]??0);} return [...out,...r.value]; }
+  // the same turn as a generator that pauses whenever the player can act on an attack
+  *play(a){
     const ev=[]; this.turn++; const b=this.chooseFoe();
     for(const s of [0,1]){this.act(s).brace=false;}
     const pri=x=>x.k==='move'?(MOVES[x.id].first?1:0):x.k==='brace'?4:5;
     const order=[[0,a],[1,b]], start=[this.glim(0),this.glim(1)]; const pa=pri(a),pb=pri(b);
     if(pb>pa||(pa===pb&&(this.val(1,'spd')>this.val(0,'spd')||(this.val(1,'spd')===this.val(0,'spd')&&this.chance(.5))))) order.reverse();
-    for(const [s,x] of order){ if(this.over||this.glim(s).hp<=0||this.glim(s)!==start[s]) continue; if(this.glim(1-s).hp<=0&&x.k==='move') continue; this.do(s,x,ev); if(this.over) return ev; }
+    for(const [s,x] of order){ if(this.over||this.glim(s).hp<=0||this.glim(s)!==start[s]) continue; if(this.glim(1-s).hp<=0&&x.k==='move') continue; yield* this.do(s,x,ev); if(this.over) return ev; }
     for(const [s] of order) this.endTurn(s,ev);
     this.checkFaint(ev); return ev;
   }
-  do(s,x,ev){
+  *do(s,x,ev){
     const g=this.glim(s),f=this.act(s);
     if(x.k==='brace'){f.brace=true;f.braced=2;f.glow=clamp(f.glow+1,0,MAX_GLOW);ev.push({t:'brace',s});return;}
     f.braced=Math.max(0,f.braced-1);
     if(x.k==='switch'){ ev.push({t:'recall',s,g}); this.sides[s].i=x.i; ev.push({t:'send',s,g:this.glim(s)}); this.enter(s,ev); return; }
+    if(x.k==='wait'){ev.push({t:'say',m:x.m});return;}
     if(x.k==='balm'){ this.balms--; const amt=Math.round(stat(g,'hp')*.5); this.heal(s,amt,ev,this.foeName+' uses a balm!'); return; }
     if(x.k==='item'){ const it=ITEMS[x.id],t=x.target||g; ev.push({t:'say',m:`You use a ${it.name}.`});
       if(it.kind==='glow'){f.glow=clamp(f.glow+it.glow,0,MAX_GLOW);ev.push({t:'glow',s,v:f.glow});}
@@ -83,19 +87,22 @@ export class Battle{
     // moves
     if(g.status==='drowse'){ ev.push({t:'say',s,m:`${displayName(g)} is fast asleep.`}); return; }
     if(g.status==='jolt'&&this.chance(.25)){ ev.push({t:'joltstop',s}); return; }
-    const m=MOVES[x.id],o=1-s; f.glow=Math.max(0,f.glow-m.cost); ev.push({t:'move',s,m,glow:f.glow});
+    const m=MOVES[x.id],o=1-s; f.glow=Math.max(0,f.glow-m.cost); ev.push({t:'move',s,m,glow:f.glow,flare:!!x.flare});
+    const skill=m.pow?yield {ev:ev.splice(0),ask:s?'guard':'strike',m}:0;
     if(m.status||m.pow){ if(!this.chance(m.acc/100)){ev.push({t:'miss',s});return;} }
     if(m.pow){
       const hits=m.hits?irnd(...m.hits):1, eff=effectiveness(m.type,SPECIES[this.glim(o).id].types); let total=0,n=0;
-      for(let i=0;i<hits&&this.glim(o).hp>0;i++){ const crit=this.chance(.06+(m.crit||0)+(this.trait(s)==='keen'?.08:0));
-        let d=this.estimate(s,x.id); if(m.hits) d/=(m.hits[0]+m.hits[1])/2; if(this.ease)d*=s?this.ease.foe:this.ease.me; d=Math.max(1,Math.round(d*(crit?1.5:1)*(.9+this.rng()*.2)));
-        const tg=this.glim(o); d=Math.min(d,tg.hp); tg.hp-=d; total+=d;n++; ev.push({t:'hit',s:o,d,crit,eff,hp:tg.hp,m,braced:this.act(o).brace,multi:hits>1}); }
+      for(let i=0;i<hits&&this.glim(o).hp>0;i++){ const crit=!!x.flare||this.chance(.06+(m.crit||0)+(this.trait(s)==='keen'?.08:0));
+        let d=this.estimate(s,x.id); if(m.hits) d/=(m.hits[0]+m.hits[1])/2; d*=s?1-.55*skill:1+.3*skill; if(x.flare)d*=1.35; if(this.ease)d*=s?this.ease.foe:this.ease.me; d=Math.max(1,Math.round(d*(crit?1.5:1)*(.9+this.rng()*.2)));
+        const tg=this.glim(o); d=Math.min(d,tg.hp); tg.hp-=d; total+=d;n++; ev.push({t:'hit',s:o,d,crit,eff,hp:tg.hp,m,braced:this.act(o).brace,skill,multi:hits>1}); }
       if(m.hits) ev.push({t:'say',m:`Struck ${n} time${n>1?'s':''}!`});
       if(eff>1.1&&this.act(o).glow>0&&this.glim(o).hp>0){this.act(o).glow--;ev.push({t:'dazzle',s:o,v:this.act(o).glow});}
       if(m.drain) this.heal(s,Math.max(1,Math.round(total*m.drain)),ev);
       if(m.recoil){const r=Math.min(g.hp-1,Math.round(total*m.recoil)); if(r>0){g.hp-=r;ev.push({t:'chip',s,d:r,hp:g.hp,why:'is hurt by its own charge.'});}}
       if(m.cat==='might'&&this.trait(o)==='thorny'){const r=Math.min(g.hp,Math.max(1,Math.round(stat(g,'hp')/14)));g.hp-=r;ev.push({t:'chip',s,d:r,hp:g.hp,why:'is pricked by thorns.'});}
     }
+    if(s===1&&m.pow&&skill>.95&&this.glim(o).hp>0){this.act(o).glow=clamp(this.act(o).glow+1,0,MAX_GLOW);ev.push({t:'glow',s:o,v:this.act(o).glow});} // a clean block feeds your lamp
+    if(x.flare) this.flareUp(s,m.type,ev);
     if(m.self) for(const k in m.self) this.stage(s,k,m.self[k],ev);
     if(m.cleanse&&g.status){g.status=null;ev.push({t:'cure',s,g});}
     if(m.heal){this.heal(s,Math.round(stat(g,'hp')*m.heal*Math.pow(.6,f.heals)),ev);f.heals++;} // repeated healing tires
@@ -107,6 +114,9 @@ export class Battle{
     }
     this.checkFaint(ev,true);
   }
+  // the Flare special: each Light leaves something different behind
+  flareUp(s,type,ev){ const o=1-s,g=this.glim(s),st={ember:'scorch',bloom:'snare',storm:'jolt',frost:'chill',shade:'dread'}[type];
+    if(st){if(this.glim(o).hp>0&&!this.glim(o).status)this.afflict(o,st,ev);} else if(type==='stone')this.stage(s,'def',2,ev); else{ if(type==='dawn'&&g.status){g.status=null;ev.push({t:'cure',s,g});} this.heal(s,Math.round(stat(g,'hp')*.2),ev); } }
   heal(s,amt,ev,why){ const g=this.glim(s),mx=stat(g,'hp'); if(this.turn>30) amt=Math.round(amt*.3); const d=Math.min(mx-g.hp,amt); if(why) ev.push({t:'say',m:why}); g.hp+=d; ev.push({t:'heal',s,d,hp:g.hp}); }
   stage(s,k,d,ev){ const st=this.act(s).st,n=clamp(st[k]+d,-3,3); ev.push({t:'stage',s,k,d:n-st[k],try:d}); st[k]=n; }
   afflict(s,id,ev,loud){ const g=this.glim(s);

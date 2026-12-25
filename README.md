@@ -4,7 +4,9 @@ An original 3D creature-catching adventure for the browser. The Hush has put out
 
 - One open island with seven regions, a day and night cycle, towns, shops, hidden items and side quests
 - 49 original glims, each with its own signature attack and way of moving, plus evolutions, traits, tempers and rare gilded colours, up to level 60
-- Turn-based battles built on Glow: save it up, brace, then spend it on bigger moves
+- Turn-based battles built on Glow, with hands-on strikes, blocks, lantern throws and a Flare special
+- Travel powers for every glim: fly, surf, blink, double jump or dash
+- A house in the plaza to furnish and upgrade
 - Six wardens, a rival, a final boss, and more after the ending
 - Female or male hero, eight outfits, hair, skin and colour options
 - Keyboard and mouse or touch. Everything, music included, is generated in code
@@ -18,7 +20,7 @@ npm run dev
 
 `npm run build` writes a single self-contained page to `dist/index.html`. `npm test` runs the battle tests.
 
-**Controls:** WASD to move, Shift to run, Space to jump, E to talk, drag to look, Tab for the menu, M for the map.
+**Controls:** WASD to move, Shift to run, Space to jump, E to talk, drag to look, Q for your lead glim's travel power, 1 to 6 to swap who leads, Tab for the menu, M for the map.
 
 ## GitHub Pages
 

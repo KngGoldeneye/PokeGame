@@ -68,7 +68,11 @@ export const QUESTS={
 const C=(x,z,...i)=>({x,z,i});
 export const PICKUPS=[C(-32,150,'starpetal'),C(45,88,'starpetal'),C(-85,66,'starpetal'),C(-118,122,'starpetal'),C(92,62,'starpetal'),C(155,112,'starpetal'),C(-110,-20,'starpetal'),
  C(30,150,'lantern',3),C(-40,92,'balm',2),C(42,54,'glowberry',2),C(-100,44,'brasslantern',2),C(-172,98,'bigbalm',2),C(-75,130,'clarity',2),C(70,72,'brasslantern',3),C(178,84,'emberwick',1),C(112,48,'glowberry',3),C(-172,-30,'starlantern',1),C(-100,-62,'bigbalm',3),C(-176,-84,'sunseed',1),
- C(172,-24,'fullbalm',1),C(108,-26,'starlantern',2),C(110,-112,'sunseed',1),C(60,-150,'starlantern',2),C(-60,-160,'fullbalm',2),C(-30,-176,'sunseed',1),C(-34,-22,'starlantern',3),C(36,-34,'fullbalm',2)];
+ C(172,-24,'fullbalm',1),C(108,-26,'starlantern',2),C(110,-112,'sunseed',1),C(60,-150,'starlantern',2),C(-60,-160,'fullbalm',2),C(-30,-176,'sunseed',1),C(-34,-22,'starlantern',3),C(36,-34,'fullbalm',2),
+ // over the water (surf, fly or a good blink)
+ C(16,237,'brasslantern',4),C(198,108,'sunseed',1),C(143,202,'starlantern',2),C(-181,153,'emberwick',2),C(-203,-57,'sunseed',1),C(204,-140,'fullbalm',2),C(-46,-235,'sunseed',2),
+ // up in the air (fly)
+ {...C(30,110,'glowberry',3),y:20},{...C(-120,66,'starlantern',2),y:24},{...C(150,96,'emberwick',2),y:19},{...C(-128,-34,'sunseed',1),y:20},{...C(108,-66,'starlantern',3),y:32},{...C(-30,-140,'sunseed',1),y:36}];
 export const ROOK_STARTER={fernip:'nubmole',nubmole:'skiffle',skiffle:'fernip'}; // the one yours is strong against
 // foe = damage you take, me = damage you deal
-export const EASE={story:{name:'Relaxed',foe:.45,me:1.3},normal:{name:'Normal',foe:.66,me:1.15},hard:{name:'Tough',foe:.84,me:1.05}};
+export const EASE={story:{name:'Relaxed',foe:.5,me:1.2},normal:{name:'Normal',foe:.82,me:1.04},hard:{name:'Tough',foe:1.08,me:1}};
