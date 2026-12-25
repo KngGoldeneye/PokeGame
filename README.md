@@ -7,6 +7,7 @@ An original 3D creature-catching adventure for the browser. The Hush has put out
 - Turn-based battles built on Glow, with hands-on strikes, blocks, lantern throws and a Flare special
 - Travel powers for every glim: fly, surf, blink, double jump or dash
 - A house in the plaza to furnish and upgrade
+- The Lantern Arena, with ground, undersea and sky cups matched to your team
 - Six wardens, a rival, a final boss, and more after the ending
 - Female or male hero, eight outfits, hair, skin and colour options
 - Keyboard and mouse or touch. Everything, music included, is generated in code

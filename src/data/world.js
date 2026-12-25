@@ -12,9 +12,10 @@ export const BEACONS=[
  {r:0,x:14,z:64,name:'Meadow Beacon',c:'#ffd27a'},{r:1,x:-152,z:74,name:'Whisper Beacon',c:'#8ff07a'},{r:2,x:168,z:56,name:'Saltglass Beacon',c:'#6fd8ff'},
  {r:3,x:-152,z:-62,name:'Lullaby Beacon',c:'#c79bff'},{r:4,x:132,z:-52,name:'Cinder Beacon',c:'#ff8a4d'},{r:5,x:26,z:-172,name:'Crown Beacon',c:'#b5f2ff'}];
 export const SPIRE={x:0,z:-24};
-export const PADS=[{x:0,z:132,r:30,h:4},{x:122,z:98,r:22,h:3},{x:-14,z:-128,r:17,h:12},{x:0,z:-24,r:24,h:7},...BEACONS.map((b,i)=>({x:b.x,z:b.z,r:13,h:[6,7,5,3.5,12,20][i]}))];
+export const ARENA={x:-64,z:146}; // the Lantern Arena
+export const PADS=[{x:-64,z:146,r:17,h:4.5},{x:0,z:132,r:30,h:4},{x:122,z:98,r:22,h:3},{x:-14,z:-128,r:17,h:12},{x:0,z:-24,r:24,h:7},...BEACONS.map((b,i)=>({x:b.x,z:b.z,r:13,h:[6,7,5,3.5,12,20][i]}))];
 export const PATHS=[
- [[0,132],[4,100],[14,72]],[[14,64],[30,30],[6,8],[0,-10]],[[-6,130],[-60,112],[-105,96],[-146,78]],[[6,130],[60,116],[100,104],[122,98],[150,76],[165,60]],
+ [[0,132],[4,100],[14,72]],[[14,64],[30,30],[6,8],[0,-10]],[[-60,112],[-63,122],[-64,136]],[[-6,130],[-60,112],[-105,96],[-146,78]],[[6,130],[60,116],[100,104],[122,98],[150,76],[165,60]],
  [[-152,74],[-140,30],[-150,-10],[-150,-54]],[[-150,-62],[-105,-95],[-55,-118],[-14,-128],[8,-150],[26,-166]],[[168,56],[158,15],[136,-15],[132,-46]],[[132,-56],[95,-95],[45,-122],[-10,-128]]];
 export const SPRINGS=[{x:10,z:128},{x:-142,z:84},{x:112,z:90},{x:-140,z:-66},{x:124,z:-62},{x:-22,z:-124},{x:12,z:-6}];
 export const HOUSES=[[-14,142,.6,'#d9634a'],[-20,124,1.4,'#3f8f8a'],[16,146,-.5,'#e0a03c'],[24,128,-1.6,'#6b7fc4'],[2,152,0,'#c65a7c'],[110,106,.9,'#3f8fc0'],[134,106,-.8,'#f0f0ea'],[128,86,-2.6,'#e2703f'],[-26,-134,.8,'#7a4a3a'],[-4,-138,-.4,'#4a5a7a']];
@@ -28,6 +29,7 @@ export const NPCS=[
  {id:'tansy',name:'Tansy',x:17,z:136,kind:'quest',q:'petals',look:h(F,'braids','#a35a2c',S[1],'festival',{nohat:true,gear:'tansy'})},
  {id:'orrin',name:'Orrin',x:-6,z:143,kind:'quest',q:'guide',look:h(M,'swept','#e8e2dc',S[0],'harbour',{beard:true,glasses:true,nohat:true,gear:'orrin'})},
  {id:'juno',name:'Juno',x:14,z:112,kind:'talk',look:h(F,'pixie','#e985ab',S[2],'trail',{palette:['#5f9f4a','#fbe8b0','#4a3a2a'],nohat:true,gear:'juno'}),lines:['Walk up behind a wild glim and you’ll start the fight with extra Glow.','They come out differently at night, too. The owls especially.']},
+ {id:'vesna',name:'Arena Keeper Vesna',x:-60.5,z:128.5,kind:'arena',look:{...h(F,'ponytail','#c8453f',S[3],'festival'),npc:false}},
  {id:'bram',name:'Skipper Bram',x:126,z:104,kind:'quest',q:'finnow',look:h(M,'buzz','#5a3524',S[5],'storm',{beard:true,nohat:true,gear:'bram'})},
  {id:'isolde',name:'Isolde',x:112,z:100,kind:'talk',look:h(F,'long','#3f7fb8',S[0],'harbour',{nohat:true,gear:'isolde'}),lines:['When the Hush came the gulls stopped first. Then the bell-buoys. Then the talking.','If you light our beacon I’m going to sing so badly.']},
  {id:'hale',name:'Hale',x:-18,z:-134,kind:'quest',q:'hush',look:h(M,'long','#2a2028',S[2],'frost',{nohat:true,gear:'hale'})},
